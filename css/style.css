@@ -396,3 +396,32 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 1.5rem; }
 }
 
 .skills-more { margin-top: 1.5rem; color: var(--texto-suave); font-size: .95rem; }
+
+/* Capa sem imagem (jogo sem página pública) */
+.project-cover-icon {
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, #2a2a2a, #161616);
+    color: var(--amarelo);
+    font-size: 4rem;
+}
+
+/* Outros projetos */
+.subheading { font-size: 1.3rem; margin: 3.5rem 0 1.2rem; }
+.mini-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.mini-projects li > a, .mini-projects li > div {
+    display: flex; flex-direction: column; height: 100%;
+    background: var(--cartao-escuro);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: var(--raio);
+    overflow: hidden;
+    color: inherit; text-decoration: none;
+    padding-bottom: 1rem;
+    transition: transform .2s ease, border-color .2s ease;
+}
+.mini-projects li > a:hover { transform: translateY(-4px); border-color: rgba(245, 203, 64, .35); }
+.mini-projects img { width: 100%; aspect-ratio: 315 / 250; object-fit: cover; margin-bottom: .8rem; }
+.mini-projects li > div { padding-top: 1rem; }
+.mini-title, .mini-meta, .mini-desc { padding: 0 1rem; }
+.mini-title { font-weight: 600; }
+.mini-meta { font-size: .8rem; color: var(--amarelo); margin: .1rem 0 .4rem; }
+.mini-desc { font-size: .88rem; color: var(--texto-claro-suave); line-height: 1.5; }
