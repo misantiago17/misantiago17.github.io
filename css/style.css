@@ -418,3 +418,16 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 1.5rem; }
 .mini-title { font-weight: 600; }
 .mini-meta { font-size: .8rem; color: var(--amarelo); margin: .1rem 0 .4rem; }
 .mini-desc { font-size: .88rem; color: var(--texto-claro-suave); line-height: 1.5; }
+
+/* Capa em vídeo (trecho do YouTube em loop, ver initVideoCovers em script.js) */
+.project-cover-video { position: relative; overflow: hidden; background: #000; }
+.project-cover-video img { position: relative; z-index: 1; transition: opacity .6s ease; }
+.project-cover-video.playing img { opacity: 0; }
+.project-cover-video iframe {
+    position: absolute; top: 50%; left: 50%;
+    width: 100%; height: 100%;
+    border: 0;
+    pointer-events: none;
+    /* amplia para cobrir o card e esconder as bordas do player */
+    transform: translate(-50%, -50%) scale(1.45);
+}

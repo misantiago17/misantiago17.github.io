@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
     initScrollState();
     initPlayables();
+    initVideoCovers();
     document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 });
 
@@ -113,6 +114,52 @@ function initPlayables() {
     } else {
         show(0);
     }
+}
+
+// Capas em vídeo: um trecho de um vídeo do YouTube rodando sem som, em loop.
+// Uso no HTML: <div class="project-cover project-cover-video" data-youtube="ID" data-start="s" data-end="s">
+// com uma <img> dentro, que aparece até o vídeo começar (e fica, se o vídeo não carregar).
+function initVideoCovers() {
+    const covers = document.querySelectorAll('[data-youtube]');
+    if (!covers.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const start = (cover) => {
+        const { youtube: id, start: from = '0', end: to = '' } = cover.dataset;
+        const params = new URLSearchParams({
+            autoplay: '1', mute: '1', controls: '0', playsinline: '1', rel: '0',
+            disablekb: '1', iv_load_policy: '3', enablejsapi: '1', start: from, end: to,
+        });
+        const frame = document.createElement('iframe');
+        frame.src = `https://www.youtube-nocookie.com/embed/${id}?${params}`;
+        frame.title = 'Trecho de gameplay';
+        frame.allow = 'autoplay; encrypted-media';
+        frame.tabIndex = -1;
+        frame.setAttribute('aria-hidden', 'true');
+        cover.appendChild(frame);
+
+        // O player avisa o estado por postMessage. Quando o trecho acaba (estado 0),
+        // volta para o início do trecho em vez de seguir o vídeo.
+        const send = (func, args = []) => frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+        frame.addEventListener('load', () => frame.contentWindow?.postMessage(JSON.stringify({ event: 'listening' }), '*'));
+        window.addEventListener('message', (e) => {
+            if (e.source !== frame.contentWindow || typeof e.data !== 'string') return;
+            let msg;
+            try { msg = JSON.parse(e.data); } catch { return; }
+            const state = msg.info?.playerState;
+            if (state === 1) cover.classList.add('playing');
+            if (state === 0) { send('seekTo', [Number(from), true]); send('playVideo'); }
+        });
+    };
+
+    if (!('IntersectionObserver' in window)) { covers.forEach(start); return; }
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            io.unobserve(entry.target);
+            start(entry.target);
+        });
+    }, { rootMargin: '200px' });
+    covers.forEach(c => io.observe(c));
 }
 
 // O site antigo registrava um service worker com cache. Ele foi removido;
