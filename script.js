@@ -57,7 +57,9 @@ function initScrollState() {
     onScroll();
 
     const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    // O #inicio entra na lista para apagar o destaque quando a pessoa volta ao topo.
+    const sections = ['#inicio', ...navLinks.map(a => a.getAttribute('href'))]
+        .map(id => document.querySelector(id)).filter(Boolean);
     if (!('IntersectionObserver' in window)) return;
 
     const observer = new IntersectionObserver((entries) => {
@@ -85,7 +87,6 @@ function initPlayables() {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'player-dot';
-        dot.setAttribute('role', 'tab');
         dot.setAttribute('aria-label', game.title);
         dot.addEventListener('click', () => show(i));
         dotsBox.appendChild(dot);
@@ -95,7 +96,7 @@ function initPlayables() {
     function load() {
         const game = PLAYABLES[current];
         title.textContent = game.title;
-        dots.forEach((d, j) => d.setAttribute('aria-selected', String(j === current)));
+        dots.forEach((d, j) => d.setAttribute('aria-pressed', String(j === current)));
         loading.hidden = false;
         frame.src = game.url;
     }
@@ -112,10 +113,13 @@ function initPlayables() {
     });
     player.querySelector('[data-prev]').addEventListener('click', () => show(current - 1));
     player.querySelector('[data-next]').addEventListener('click', () => show(current + 1));
-    player.querySelector('[data-fullscreen]').addEventListener('click', () => {
+    const fullscreenBtn = player.querySelector('[data-fullscreen]');
+    // iPhone não tem tela cheia para elementos: o botão some em vez de não fazer nada.
+    fullscreenBtn.hidden = !document.fullscreenEnabled;
+    fullscreenBtn.addEventListener('click', () => {
         const screen = player.querySelector('.player-screen');
         if (document.fullscreenElement) document.exitFullscreen();
-        else screen.requestFullscreen?.();
+        else screen.requestFullscreen();
     });
 
     whenVisible(player, load, () => {
@@ -153,8 +157,9 @@ function startVideoCover(cover) {
     frame.setAttribute('aria-hidden', 'true');
     cover.appendChild(frame);
 
-    // O player avisa o estado por postMessage. Quando o trecho acaba (estado 0),
-    // volta para o início do trecho em vez de seguir o vídeo.
+    // O player avisa estado e tempo por postMessage. Quando o trecho acaba (estado 0)
+    // ou o tempo passa do fim (o YouTube só respeita o "end" na primeira vez),
+    // volta para o início do trecho.
     const post = (msg) => frame.contentWindow?.postMessage(JSON.stringify(msg), '*');
     const send = (func, args = []) => post({ event: 'command', func, args });
     frame.addEventListener('load', () => post({ event: 'listening' }));
@@ -164,7 +169,8 @@ function startVideoCover(cover) {
         try { msg = JSON.parse(e.data); } catch { return; }
         const state = msg.info?.playerState;
         if (state === 1) cover.classList.add('playing');
-        if (state === 0) { send('seekTo', [Number(from), true]); send('playVideo'); }
+        const passedEnd = to && msg.info?.currentTime > Number(to);
+        if (state === 0 || passedEnd) { send('seekTo', [Number(from), true]); send('playVideo'); }
     });
     return send;
 }
