@@ -20,7 +20,7 @@ sw.js             Desinstala o service worker de versões antigas do site (pode 
 
 - **Novo jogo no portfólio:** copie um `<article class="project">` dentro de `#projetos` em `index.html` e troque imagem, textos e links.
 - **Novo playable:** coloque o `.html` em `playables/` e acrescente uma linha na lista `PLAYABLES` no topo de `script.js`.
-- **Experiência:** a seção `#experiencia` está escondida (`hidden`) até ser preenchida.
-- **Currículo em PDF:** salve como `assets/cv-michelle-santiago.pdf` e descomente o botão no início de `index.html`.
+- **Experiência:** cada emprego é um `<li>` dentro de `.timeline` em `#experiencia`.
+- **Currículo em PDF:** substitua `assets/cv-michelle-santiago.pdf` pela versão nova (mesmo nome).
 
 Os comentários `TODO(Michelle)` no HTML marcam as informações que ainda faltam.
