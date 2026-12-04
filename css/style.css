@@ -397,13 +397,6 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 1.5rem; }
 
 .skills-more { margin-top: 1.5rem; color: var(--texto-suave); font-size: .95rem; }
 
-/* Capa sem imagem (jogo sem página pública) */
-.project-cover-icon {
-    display: grid; place-items: center;
-    background: linear-gradient(145deg, #2a2a2a, #161616);
-    color: var(--amarelo);
-    font-size: 4rem;
-}
 
 /* Outros projetos */
 .subheading { font-size: 1.3rem; margin: 3.5rem 0 1.2rem; }
