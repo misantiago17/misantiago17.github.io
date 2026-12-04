@@ -1,0 +1,26 @@
+# misantiago17.github.io
+
+Site pessoal e portfólio de Michelle Santiago, publicado pelo GitHub Pages em https://misantiago17.github.io.
+
+Site estático, sem build: abra `index.html` no navegador ou rode `python3 -m http.server` na pasta.
+
+## Estrutura
+
+```
+index.html        Conteúdo do site, uma <section> por parte (início, sobre, experiência, habilidades, projetos, playables, contato)
+css/style.css     Todos os estilos, na mesma ordem das seções do HTML
+script.js         Menu mobile, link ativo no menu, botão de voltar ao topo e o player de playables
+assets/images/    Fotos
+assets/icons/     Ícones de tecnologias (SVG)
+playables/        Playable ads em HTML5, exibidos no player
+sw.js             Desinstala o service worker de versões antigas do site (pode ser apagado daqui a alguns meses)
+```
+
+## Como atualizar
+
+- **Novo jogo no portfólio:** copie um `<article class="project">` dentro de `#projetos` em `index.html` e troque imagem, textos e links.
+- **Novo playable:** coloque o `.html` em `playables/` e acrescente uma linha na lista `PLAYABLES` no topo de `script.js`.
+- **Experiência:** a seção `#experiencia` está escondida (`hidden`) até ser preenchida.
+- **Currículo em PDF:** salve como `assets/cv-michelle-santiago.pdf` e descomente o botão no início de `index.html`.
+
+Os comentários `TODO(Michelle)` no HTML marcam as informações que ainda faltam.
