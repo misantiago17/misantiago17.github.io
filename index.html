@@ -427,17 +427,31 @@
         </section>
 
         <!-- ============ CONTATO ============ -->
-        <section class="section" id="contato">
-            <div class="container contact">
-                <p class="section-tag">Contato</p>
-                <h2>Vamos <span class="highlight">conversar</span></h2>
-                <p class="section-intro">Tem uma oportunidade, um projeto ou só quer trocar uma ideia sobre jogos? Me mande um e-mail.</p>
-                <a class="btn btn-primary btn-lg" href="mailto:michelle.santiago10@gmail.com"><i class="fas fa-paper-plane" aria-hidden="true"></i> michelle.santiago10@gmail.com</a>
-                <ul class="social-list social-list-center" aria-label="Redes">
-                    <li><a href="https://github.com/misantiago17" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
-                    <li><a href="https://misantiago17.itch.io" target="_blank" rel="noopener" aria-label="itch.io"><i class="fab fa-itch-io" aria-hidden="true"></i></a></li>
-                    <li><a href="https://www.linkedin.com/in/michelle-beadle" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
-                </ul>
+        <section class="section contact-section" id="contato">
+            <div class="container">
+                <h2>Entre em Contato</h2>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <p>Estou interessada em oportunidades de desenvolvimento de jogos. Se você tem um projeto, uma pergunta ou apenas quer dizer olá, sinta-se à vontade para entrar em contato comigo!</p>
+                        <ul class="contact-details">
+                            <li><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:michelle.santiago10@gmail.com">michelle.santiago10@gmail.com</a></li>
+                            <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Rio de Janeiro, Brasil</li>
+                        </ul>
+                        <h3 class="contact-social-title">Redes Sociais</h3>
+                        <ul class="social-list" aria-label="Redes">
+                            <li><a href="https://www.linkedin.com/in/michelle-beadle" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+                            <li><a href="https://github.com/misantiago17" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+                            <li><a href="https://misantiago17.itch.io" target="_blank" rel="noopener" aria-label="itch.io"><i class="fab fa-itch-io" aria-hidden="true"></i></a></li>
+                        </ul>
+                    </div>
+                    <!-- O site é estático: ao enviar, o formulário abre o e-mail da pessoa já preenchido (ver initContactForm em script.js) -->
+                    <form class="contact-form" data-contact-form data-to="michelle.santiago10@gmail.com">
+                        <input type="text" name="name" placeholder="Seu nome" aria-label="Seu nome" required>
+                        <input type="email" name="email" placeholder="Seu email" aria-label="Seu email" required>
+                        <textarea name="message" placeholder="Sua mensagem" aria-label="Sua mensagem" rows="6" required></textarea>
+                        <button type="submit" class="submit-btn"><i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar</button>
+                    </form>
+                </div>
             </div>
         </section>
     </main>

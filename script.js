@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollState();
     initPlayables();
     initVideoCovers();
+    initContactForm();
     document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 });
 
@@ -124,6 +125,20 @@ function initPlayables() {
 
     whenVisible(player, load, () => {
         if (!document.fullscreenElement) frame.src = 'about:blank';
+    });
+}
+
+// Formulário de contato. O site não tem servidor, então ao enviar ele abre
+// o programa de e-mail da pessoa com a mensagem já preenchida.
+function initContactForm() {
+    const form = document.querySelector('[data-contact-form]');
+    if (!form) return;
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const { name, email, message } = Object.fromEntries(new FormData(form));
+        const subject = `Contato pelo site: ${name}`;
+        const body = `${message}\n\n${name} (${email})`;
+        window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
 }
 
