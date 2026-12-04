@@ -8,12 +8,12 @@ Site estático, sem build: abra `index.html` no navegador ou rode `python3 -m ht
 
 ```
 index.html        Conteúdo do site, uma <section> por parte (início, sobre, experiência, habilidades, projetos, playables, contato)
-css/style.css     Todos os estilos, na mesma ordem das seções do HTML
+css/style.css     Todos os estilos, na mesma ordem das seções do HTML; cada seção traz suas regras de celular no fim
 script.js         Menu mobile, link ativo no menu, botão de voltar ao topo e o player de playables
 assets/images/    Fotos
 assets/icons/     Ícones de tecnologias (SVG)
 playables/        Playable ads em HTML5, exibidos no player
-sw.js             Desinstala o service worker de versões antigas do site (pode ser apagado daqui a alguns meses)
+sw.js             Desinstala o service worker de versões antigas do site. Pode ser apagado a partir de jun/2027
 ```
 
 ## Como atualizar

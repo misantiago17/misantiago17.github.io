@@ -23,8 +23,8 @@
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="site-header">
-        <nav class="nav" aria-label="Navegação principal">
-            <a class="nav-brand" href="#inicio">MS<span>_</span></a>
+        <nav class="nav container" aria-label="Navegação principal">
+            <a class="nav-brand" href="#inicio">MS<span class="blink" aria-hidden="true">_</span></a>
             <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
                 <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
@@ -63,7 +63,7 @@
                     </ul>
                 </div>
                 <div class="hero-photo">
-                    <img src="assets/images/profile.jpg" alt="Foto de Michelle Santiago" width="960" height="960">
+                    <img src="assets/images/profile.jpg" alt="Foto de Michelle Santiago" width="960" height="960" fetchpriority="high">
                 </div>
             </div>
         </section>
@@ -162,7 +162,7 @@
                 <div class="projects">
                     <article class="project">
                         <a class="project-cover" href="https://play.google.com/store/apps/details?id=com.movile.playkids.pkxd" target="_blank" rel="noopener">
-                            <img src="https://play-lh.googleusercontent.com/NbBCJBiuE5NGBugS1tJupONuR_7GpXoiUFDqot8qiiuH7-I648U3GsFw7OmeVfuLoSexZrZM15dfd000Pe1aT7E=w800-h450" alt="Tela do jogo PK XD" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/NbBCJBiuE5NGBugS1tJupONuR_7GpXoiUFDqot8qiiuH7-I648U3GsFw7OmeVfuLoSexZrZM15dfd000Pe1aT7E=w800-h450" alt="Tela do jogo PK XD" width="800" height="450" loading="lazy">
                         </a>
                         <div class="project-body">
                             <ul class="tags"><li>Unity</li><li>C#</li><li>Mobile</li><li>Live ops</li></ul>
@@ -177,7 +177,7 @@
                     <article class="project">
                         <!-- Trecho de batalha (5:18 a 5:48) do vídeo de gameplay, rodando sem som em loop. -->
                         <div class="project-cover project-cover-video" data-youtube="8H039U7NZr8" data-start="318" data-end="348">
-                            <img src="https://i.ytimg.com/vi/8H039U7NZr8/maxresdefault.jpg" alt="Batalha no jogo Kingdom Brawl" loading="lazy">
+                            <img src="https://i.ytimg.com/vi/8H039U7NZr8/maxresdefault.jpg" alt="Batalha no jogo Kingdom Brawl" width="1280" height="720" loading="lazy">
                         </div>
                         <div class="project-body">
                             <ul class="tags"><li>Unity</li><li>C#</li><li>Mobile</li><li>Combate</li></ul>
@@ -191,7 +191,7 @@
 
                     <article class="project">
                         <a class="project-cover" href="#playables">
-                            <img src="https://play-lh.googleusercontent.com/26FBmKVq6Hdn-7bHxCq2HDczbikFqGTzSShrliFIDPABq5Y2n8sRjzE-7X7QJxMZecPMk3LRaFmbgNvC8VZBLXE=w800-h450" alt="Tela do jogo Zooba" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/26FBmKVq6Hdn-7bHxCq2HDczbikFqGTzSShrliFIDPABq5Y2n8sRjzE-7X7QJxMZecPMk3LRaFmbgNvC8VZBLXE=w800-h450" alt="Tela do jogo Zooba" width="800" height="450" loading="lazy">
                         </a>
                         <div class="project-body">
                             <ul class="tags"><li>TypeScript</li><li>HTML5</li><li>Playable ads</li></ul>
@@ -204,7 +204,7 @@
 
                     <article class="project">
                         <a class="project-cover" href="https://nestgamestudio.itch.io/fireflies" target="_blank" rel="noopener">
-                            <img src="https://img.itch.zone/aW1hZ2UvMzAwNzEzLzE0NzcwNjEuZ2lm/315x250%23c/AXol3Z.gif" alt="Tela do jogo Fireflies" loading="lazy">
+                            <img src="https://img.itch.zone/aW1hZ2UvMzAwNzEzLzE0NzcwNjEuZ2lm/315x250%23c/AXol3Z.gif" alt="Tela do jogo Fireflies" width="315" height="250" loading="lazy">
                         </a>
                         <div class="project-body">
                             <ul class="tags"><li>Unity</li><li>Plataforma</li><li>GMTK Jam 2018</li></ul>
@@ -218,7 +218,7 @@
 
                     <article class="project">
                         <a class="project-cover" href="https://nestgamestudio.itch.io/dash-dash-attack" target="_blank" rel="noopener">
-                            <img src="https://img.itch.zone/aW1nLzUxNzQ0NzcuZ2lm/315x250%23c/DhOBCZ.gif" alt="Capa do jogo Dash Dash Attack" loading="lazy">
+                            <img src="https://img.itch.zone/aW1nLzUxNzQ0NzcuZ2lm/315x250%23c/DhOBCZ.gif" alt="Capa do jogo Dash Dash Attack" width="315" height="250" loading="lazy">
                         </a>
                         <div class="project-body">
                             <ul class="tags"><li>Unity</li><li>Ação</li><li>Puzzle</li></ul>
@@ -234,7 +234,7 @@
                 <h3 class="subheading">Outros projetos</h3>
                 <ul class="mini-projects">
                     <li>
-                        <a href="https://prismagamelab.itch.io/unidos-do-canarinho" target="_blank" rel="noopener">
+                        <a class="mini-card" href="https://prismagamelab.itch.io/unidos-do-canarinho" target="_blank" rel="noopener">
                             <img src="https://img.itch.zone/aW1nLzE4NzY1MDQucG5n/315x250%23c/09bK4Z.png" alt="" loading="lazy">
                             <span class="mini-title">Unidos do Canarinho</span>
                             <span class="mini-meta">2021 · Programação líder</span>
@@ -242,14 +242,14 @@
                         </a>
                     </li>
                     <li>
-                        <div>
+                        <div class="mini-card">
                             <span class="mini-title">After Path</span>
                             <span class="mini-meta">Global Game Jam 2021 · Única programadora</span>
                             <span class="mini-desc">Roguelike de labirinto procedural feito em 3 dias, com um esqueleto no limbo tentando recuperar sua vida passada.</span>
                         </div>
                     </li>
                     <li>
-                        <a href="https://prismagamelab.itch.io/otto-no-templo-de-carafi" target="_blank" rel="noopener">
+                        <a class="mini-card" href="https://prismagamelab.itch.io/otto-no-templo-de-carafi" target="_blank" rel="noopener">
                             <img src="https://img.itch.zone/aW1hZ2UvMjg2MTA3LzE0MDc5ODIucG5n/315x250%23c/YPoKCq.png" alt="" loading="lazy">
                             <span class="mini-title">Otto no Templo de Caráfi</span>
                             <span class="mini-meta">2018 · Mecânica de camuflagem e shaders</span>
@@ -257,7 +257,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="https://prismagamelab.itch.io/eerienight" target="_blank" rel="noopener">
+                        <a class="mini-card" href="https://prismagamelab.itch.io/eerienight" target="_blank" rel="noopener">
                             <img src="https://img.itch.zone/aW1hZ2UvMjIxMzIxLzEwNDUzNTcucG5n/315x250%23c/%2B8dHA6.png" alt="" loading="lazy">
                             <span class="mini-title">Eerie • Night</span>
                             <span class="mini-meta">2018 · Programação</span>
@@ -265,7 +265,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="https://prismagamelab.itch.io/fisicaparaheroisvol1" target="_blank" rel="noopener">
+                        <a class="mini-card" href="https://prismagamelab.itch.io/fisicaparaheroisvol1" target="_blank" rel="noopener">
                             <img src="https://img.itch.zone/aW1hZ2UvMjM2OTkwLzExMjcyNzIucG5n/315x250%23c/G1UlGx.png" alt="" loading="lazy">
                             <span class="mini-title">Física para Heróis vol. 1</span>
                             <span class="mini-meta">2017–2018 · Programação líder</span>
@@ -273,7 +273,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="https://prismagamelab.itch.io/quarins" target="_blank" rel="noopener">
+                        <a class="mini-card" href="https://prismagamelab.itch.io/quarins" target="_blank" rel="noopener">
                             <img src="https://img.itch.zone/aW1hZ2UvMTQ0OTI1LzgwMTcxMy5wbmc=/315x250%23c/Fiwc9k.png" alt="" loading="lazy">
                             <span class="mini-title">Quarins</span>
                             <span class="mini-meta">2017 · Primeiro jogo</span>
