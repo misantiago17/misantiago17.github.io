@@ -206,7 +206,7 @@ function initHeroSnakes() {
     const TILE = 22;
     const SNAKES = 9;
     const STEP = 0.16;        // segundos por passo da cobrinha
-    const FADE = 0.5;         // quanto o ladrilho apaga por segundo
+    const FADE = 0.55;        // quanto o ladrilho apaga por segundo (igual à prévia aprovada)
     const LARANJA = '240,89,19', AMARELO = '245,203,64';
     const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
