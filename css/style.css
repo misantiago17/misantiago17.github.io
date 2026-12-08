@@ -548,14 +548,18 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 .arena { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: center; }
 .arena-side { display: grid; gap: .8rem; }
 .arena-phone { width: min(320px, 86vw); }
-.arena-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#playables .arena { max-width: 1120px; margin-inline: auto; }
-.game-pick { aspect-ratio: 4 / 5; cursor: pointer; padding: 0; font: inherit; align-items: end; transition: transform .2s ease, border-color .2s ease; }
-.game-pick img { object-position: center 35%; }
-.game-pick .media-label { z-index: 2; width: 100%; padding: .5rem; font-size: .78rem; font-weight: 600; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); }
-.game-pick:hover, .game-pick:focus-visible { transform: translateY(-4px); border-color: var(--laranja-vivo); outline: none; }
-.game-pick[aria-pressed="true"] { border: 2px solid var(--amarelo); }
-.playables-did { max-width: 640px; text-align: left; }
+.playables-stage { width: 100%; max-width: 1000px; display: grid; grid-template-columns: auto minmax(0, 400px); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; justify-content: center; margin-top: 1rem; }
+.playables-play { display: grid; gap: 1.2rem; justify-items: center; width: 100%; max-width: 340px; min-width: 0; }
+.playables-play .arena-phone { width: 100%; max-width: 320px; }
+.game-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; width: 100%; }
+.game-pick { display: flex; align-items: center; gap: .55rem; height: 46px; padding: .25rem .7rem .25rem .25rem; border-radius: 999px; background: var(--cartao-escuro); border: 1px solid var(--borda-cartao); color: #eee; font: inherit; font-size: .8rem; font-weight: 600; text-align: left; cursor: pointer; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+.game-pick img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: center 35%; flex: none; }
+.game-pick .media-label { padding: 0; font-size: inherit; color: inherit; text-align: left; line-height: 1.15; }
+.game-pick:hover, .game-pick:focus-visible { transform: translateY(-2px); border-color: var(--laranja-vivo); outline: none; }
+.game-pick[aria-pressed="true"] { border-color: var(--amarelo); background: rgba(255, 200, 0, .1); }
+.playables-info { text-align: left; min-width: 0; }
+.playables-label { font-family: var(--fonte-pixel, monospace); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-vivo); margin: 0 0 .9rem; }
+.playables-did { margin: 0; gap: .6rem; }
 .arena-phone .player-title { font-size: .9rem; text-align: left; }
 .arena-phone .player-header, .arena-phone .player-controls { padding: .6rem .9rem; }
 .arena-phone .player { border-radius: 30px; box-shadow: 0 0 0 6px #1d1d1d, 0 25px 60px rgba(240, 89, 19, .25); }
@@ -632,9 +636,8 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
     .chapter, .chapter-flip { grid-template-columns: minmax(0, 1fr); }
     .chapter-flip .chapter-stage { order: 0; }
     .arena { grid-template-columns: minmax(0, 1fr); }
-    .arena-side { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
-    .game-pick { aspect-ratio: 3 / 4; }
-    .game-pick .media-label { font-size: .62rem; padding: .35rem .25rem; }
+    .playables-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+    .playables-info { max-width: 520px; }
     .arena-phone { order: -1; justify-self: center; }
     .rv-l, .rv-r { transform: translateY(40px); }
 }
