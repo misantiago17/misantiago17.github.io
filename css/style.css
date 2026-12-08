@@ -517,8 +517,12 @@ a.mini-card:hover { transform: translateY(-4px); border-color: var(--borda-carta
 .chapter-source { font-size: .75rem; color: var(--texto-claro-suave); }
 /* Capítulo em destaque (PK XD): mídia grande em cima, texto em duas colunas embaixo */
 .chapter-feature { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-.chapter-feature .chapter-text { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 4vw, 3rem); align-items: start; justify-items: stretch; }
-.feature-head, .feature-body { display: grid; gap: .8rem; justify-items: start; }
+/* Ordem: apresentação do jogo (largura toda) → vídeo da ilha ao lado do que ela fez → imagens do jogo */
+.chapter-feature .chapter-text { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.6rem clamp(1.5rem, 4vw, 3rem); align-items: start; justify-items: stretch; }
+.feature-head { grid-column: 1 / -1; display: grid; gap: 1rem; }
+.feature-intro, .feature-body { display: grid; gap: .8rem; justify-items: start; }
+.feature-intro .chapter-line { max-width: 70ch; }
+.feature-numbers { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
 .chapter-did b { color: var(--amarelo); font-weight: 600; }
 .media-hero { aspect-ratio: 16 / 9; }
 /* Ilha de tutorial do PK XD: trecho mudo do YouTube no topo da coluna da direita */
