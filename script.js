@@ -187,13 +187,26 @@ function startVideoCover(cover) {
     // volta para o início do trecho.
     const post = (msg) => frame.contentWindow?.postMessage(JSON.stringify(msg), '*');
     const send = (func, args = []) => post({ event: 'command', func, args });
+    let hideTimer;
     frame.addEventListener('load', () => post({ event: 'listening' }));
     window.addEventListener('message', (e) => {
         if (e.source !== frame.contentWindow || typeof e.data !== 'string') return;
         let msg;
         try { msg = JSON.parse(e.data); } catch { return; }
         const state = msg.info?.playerState;
-        if (state === 1) cover.classList.add('playing');
+        if (state === 1) {
+            clearTimeout(hideTimer);
+            if (!cover.classList.contains('playing')) {
+                cover.classList.add('playing');
+                // Legendas ficam por cima do jogo; desliga as do player (as do próprio vídeo não dá).
+                send('unloadModule', ['captions']);
+                send('unloadModule', ['cc']);
+            }
+        } else if (state !== undefined && state !== 0) {
+            // Anúncio ou carregamento longo: a capa volta a cobrir o player até o trecho tocar de novo.
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(() => cover.classList.remove('playing'), 800);
+        }
         const passedEnd = to && msg.info?.currentTime > Number(to);
         if (state === 0 || passedEnd) { send('seekTo', [Number(from), true]); send('playVideo'); }
     });
