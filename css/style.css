@@ -553,16 +553,15 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
     margin-top: clamp(3rem, 7vw, 5rem);
     display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: .9rem; row-gap: .2rem; align-items: center;
     color: var(--texto-claro); text-decoration: none;
-    opacity: .45; transition: opacity .4s ease;
 }
 .phase-mark .stage-logo { grid-row: 1 / span 4; align-self: start; }
-.phase-mark > :not(.stage-logo) { grid-column: 2; }
-.phase.active .phase-mark, .phase-mark:hover, .phase-mark:focus-visible { opacity: 1; }
+.phase-mark > :not(.stage-logo) { grid-column: 2; opacity: .45; transition: opacity .4s ease; }
+.phase.active .phase-mark > *, .phase-mark:hover > *, .phase-mark:focus-visible > * { opacity: 1; }
 .phase.active .stage-logo { transform: scale(1.1); box-shadow: 0 0 0 6px var(--fundo-escuro), 0 0 20px rgba(240, 89, 19, .5); }
 /* Logo de cada empresa num ladrilho, em cima da linha */
 .stage-logo {
     width: 40px; height: 40px; border-radius: 10px; overflow: hidden; display: grid; place-items: center;
-    background: var(--cartao-escuro); box-shadow: 0 0 0 6px var(--fundo-escuro);
+    background: var(--cartao-escuro); border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 0 0 6px var(--fundo-escuro);
     transition: transform .3s ease, box-shadow .3s ease;
 }
 .stage-logo img { width: 100%; height: 100%; object-fit: cover; }
@@ -579,7 +578,8 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 @media (max-width: 900px) {
     .journey::before { top: 2.5rem; }
     .phase { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .phase-mark { position: relative; top: auto; margin-top: 2.5rem; opacity: 1; }
+    .phase-mark { position: relative; top: auto; margin-top: 2.5rem; }
+    .phase-mark > * { opacity: 1 !important; }
     .phase > article { margin-left: 54px; padding-top: 1.5rem; }
 }
 
