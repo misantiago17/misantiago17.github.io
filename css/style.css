@@ -643,13 +643,14 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 }
 .project-cover-video img { position: relative; z-index: 1; transition: opacity .6s ease; }
 .project-cover-video.playing img { opacity: 0; }
-/* Enquanto o trecho carrega (ou o YouTube passa um anúncio por trás da capa): círculo girando no canto */
+/* Enquanto o trecho carrega (ou o YouTube passa um anúncio por trás da capa): círculo girando no centro */
 .project-cover-video.loading::after {
     content: "";
-    position: absolute; top: 14px; right: 14px; z-index: 3;
-    width: 34px; height: 34px;
+    position: absolute; top: 50%; left: 50%; z-index: 3;
+    width: 64px; height: 64px;
+    margin: -32px 0 0 -32px;
     border-radius: 50%;
-    border: 4px solid rgba(255, 255, 255, .45);
+    border: 6px solid rgba(255, 255, 255, .5);
     border-top-color: var(--laranja-vivo);
     background: rgba(10, 8, 6, .55);
     box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
