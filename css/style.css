@@ -527,6 +527,8 @@ a.mini-card:hover { transform: translateY(-4px); border-color: var(--borda-carta
 .media-hero { aspect-ratio: 16 / 9; }
 /* Ilha de tutorial do PK XD: trecho mudo do YouTube no topo da coluna da direita */
 .island-clip { width: 100%; margin: 0; display: grid; gap: .45rem; }
+.feature-media { display: grid; gap: 1rem; min-width: 0; }
+.feature-media .media-strip .media { aspect-ratio: 16 / 9; }
 .store-badge { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .8rem; border-radius: 999px; background: var(--cartao-escuro); border: 1px solid var(--borda-cartao); color: #fff; font-size: .8rem; font-weight: 600; backdrop-filter: blur(4px); }
 @media (max-width: 860px) { .chapter-feature .chapter-text { grid-template-columns: minmax(0, 1fr); } .chapter-feature .media-strip { --n: 2 !important; } }
 .chapter-source a { color: inherit; text-decoration: underline; }
