@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
     initHeroSnakes();
     initDarkSnakes();
+    initSeamSnakes();
     initReveal();
     initScrollState();
     initPlayables();
@@ -372,6 +373,115 @@ function initDarkSnakes() {
             () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } },
             () => { running = false; });
     });
+}
+
+// Sobre, Experiência e Habilidades: as cobrinhas do topo continuam só nas emendas,
+// sumindo logo no começo do Sobre e voltando depois do último texto de Habilidades,
+// a caminho do escuro dos Projetos. Cada faixa tem as suas cobrinhas, longe dos textos.
+function initSeamSnakes() {
+    const canvas = document.querySelector('.light-snakes');
+    const area = canvas?.parentElement;
+    if (!canvas || !area) return;
+    const ctx = canvas.getContext('2d');
+    const TILE = 22, STEP = 0.16, FADE = 0.55;
+    const LARANJA = '240,89,19', AMARELO = '245,203,64';
+    const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, vh = 0, H = 0, cols = 0, rows = 0, energy = new Float32Array(0), snakes = [], bands = [];
+    let mouseX = -999, mouseY = -999, last = 0, running = false;
+    const randInt = (n) => Math.floor(Math.random() * n);
+    const topOf = (el) => el.getBoundingClientRect().top - area.getBoundingClientRect().top;
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = area.clientWidth; vh = window.innerHeight; H = area.scrollHeight;
+        canvas.width = w * dpr; canvas.height = vh * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cols = Math.ceil(w / TILE) + 1; rows = Math.ceil(H / TILE) + 1;
+        energy = new Float32Array(cols * rows);
+        // Faixa de cima: até o primeiro texto do Sobre. Faixa de baixo: depois do último texto.
+        const first = area.querySelector('.section > .container');
+        const lastText = [...area.querySelectorAll('.section > .container')].pop();
+        const topEnd = Math.max(TILE * 3, topOf(first) - TILE);
+        const bottomStart = Math.min(H - TILE * 3, topOf(lastText) + lastText.offsetHeight + TILE);
+        bands = [
+            { j0: 0, j1: Math.floor(topEnd / TILE), fade: (y) => 1 - y / topEnd },
+            { j0: Math.ceil(bottomStart / TILE), j1: rows - 1, fade: (y) => (y - bottomStart) / (H - bottomStart) }
+        ];
+        snakes = [];
+        bands.forEach((b) => {
+            const n = Math.max(3, Math.round(9 * (b.j1 - b.j0) * TILE / Math.max(vh, 600)));
+            for (let s = 0; s < n; s++) snakes.push({ b, i: randInt(cols), j: b.j0 + randInt(b.j1 - b.j0 + 1), d: randInt(4), t: 0 });
+        });
+        if (still) draw(0);
+    }
+
+    function strength(j) {
+        const y = j * TILE + TILE / 2;
+        for (const b of bands) if (j >= b.j0 && j <= b.j1) return Math.max(0, Math.min(1, b.fade(y)));
+        return 0;
+    }
+
+    function draw(dt) {
+        for (let k = 0; k < energy.length; k++) if (energy[k] > 0) energy[k] = Math.max(0, energy[k] - dt * FADE);
+        ctx.clearRect(0, 0, w, vh);
+        const oy = canvas.getBoundingClientRect().top - area.getBoundingClientRect().top;
+        const j0 = Math.max(0, Math.floor(oy / TILE)), j1 = Math.min(rows - 1, Math.ceil((oy + vh) / TILE));
+        const base = TILE - 8;
+        for (let j = j0; j <= j1; j++) {
+            const f = strength(j);
+            if (f <= 0) continue;
+            for (let i = 0; i < cols; i++) {
+                const e = energy[j * cols + i], x = i * TILE, y = j * TILE - oy;
+                ctx.fillStyle = `rgba(${LARANJA},${0.0315 * f})`;
+                ctx.beginPath(); ctx.roundRect(x + 4, y + 4, base, base, 3); ctx.fill();
+                if (e > 0.01) {
+                    const size = (TILE - 6) * (0.6 + 0.4 * e);
+                    ctx.fillStyle = `rgba(${e > 0.7 ? AMARELO : LARANJA},${Math.min(0.6, e * 0.31) * f})`;
+                    ctx.beginPath(); ctx.roundRect(x + (TILE - size) / 2, y + (TILE - size) / 2, size, size, 3); ctx.fill();
+                }
+            }
+        }
+    }
+
+    function frame(t) {
+        if (!running) return;
+        const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+        if (mouseX > -900) {
+            const ci = Math.floor(mouseX / TILE), cj = Math.floor(mouseY / TILE), radius = TILE * 2.2;
+            for (let j = cj - 3; j <= cj + 3; j++) for (let i = ci - 3; i <= ci + 3; i++) {
+                if (i < 0 || j < 0 || i >= cols || j >= rows) continue;
+                const e = Math.max(0, 1 - Math.hypot(i * TILE + TILE / 2 - mouseX, j * TILE + TILE / 2 - mouseY) / radius);
+                const k = j * cols + i;
+                if (e > energy[k]) energy[k] = e;
+            }
+        }
+        for (const s of snakes) {
+            s.t += dt;
+            if (s.t < STEP) continue;
+            s.t = 0;
+            if (Math.random() < 0.18) s.d = (s.d + (Math.random() < 0.5 ? 1 : 3)) % 4;
+            const span = s.b.j1 - s.b.j0 + 1;
+            s.i = (s.i + DIRS[s.d][0] + cols) % cols;
+            s.j = s.b.j0 + ((s.j - s.b.j0 + DIRS[s.d][1] + span) % span);
+            const k = s.j * cols + s.i;
+            energy[k] = Math.max(energy[k], 0.75);
+        }
+        draw(dt);
+        requestAnimationFrame(frame);
+    }
+
+    new ResizeObserver(resize).observe(area);
+    resize();
+    if (still) return;
+    area.addEventListener('pointermove', (e) => {
+        const r = area.getBoundingClientRect();
+        mouseX = e.clientX - r.left; mouseY = e.clientY - r.top;
+    });
+    area.addEventListener('pointerleave', () => { mouseX = mouseY = -999; });
+    whenVisible(area,
+        () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } },
+        () => { running = false; });
 }
 
 // Capítulos e cartões aparecem deslizando quando chegam na tela.

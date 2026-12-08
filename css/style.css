@@ -83,7 +83,7 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 1.5rem; }
 .section-dark .section-intro { color: var(--texto-claro-suave); }
 
 /* Seções escuras: fundo com brilho laranja, partículas flutuando e título centralizado */
-.section-dark { position: relative; overflow: hidden; }
+.section-dark { position: relative; overflow: hidden; overflow: clip; } /* clip mantém o canvas das cobrinhas preso na tela (hidden quebrava o sticky) */
 .section-dark::before {
     content: "";
     position: absolute; inset: 0;
@@ -120,6 +120,22 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 1.5rem; }
     margin-bottom: -100vh;
     pointer-events: none;
 }
+
+/* Sobre, Experiência e Habilidades: um fundo só, em degradê, que escurece até os Projetos.
+   As cobrinhas aparecem só nas emendas, onde não há texto (script.js). */
+.light-zone {
+    position: relative; overflow: hidden; overflow: clip;
+    background: linear-gradient(to bottom, #FFF8EE 0%, #FFFAF2 30%, #FFF5E8 65%, #FFF0DE 100%);
+}
+.light-zone > .section { position: relative; z-index: 1; background: transparent; }
+.light-snakes {
+    position: sticky; top: 0;
+    display: block;
+    width: 100%; height: 100vh;
+    margin-bottom: -100vh;
+    pointer-events: none;
+}
+.zone-fade { position: relative; z-index: 1; height: 160px; background: linear-gradient(to bottom, rgba(22, 22, 22, 0), var(--fundo-escuro)); }
 
 /* ---------- Botões ---------- */
 .btn {
