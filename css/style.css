@@ -561,15 +561,14 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 /* Logo de cada empresa num ladrilho, em cima da linha */
 .stage-logo {
     width: 40px; height: 40px; border-radius: 10px; overflow: hidden; display: grid; place-items: center;
-    background: var(--cartao-escuro); border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 0 0 6px var(--fundo-escuro);
+    background: #000; border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 0 0 6px var(--fundo-escuro);
     transition: transform .3s ease, box-shadow .3s ease;
 }
 .stage-logo img { width: 100%; height: 100%; object-fit: cover; }
-.stage-logo.light { background: #fff; }
-.stage-logo.light img { width: 80%; height: 80%; object-fit: contain; }
+/* Logos de fundo branco: inverte as cores e devolve o tom, então o branco vira preto e a cor da marca fica. */
+.stage-logo.inv img { width: 80%; height: 80%; object-fit: contain; filter: invert(1) hue-rotate(180deg); }
 .stage-logo.crop img { width: 30px; height: 30px; object-fit: cover; object-position: 2% center; }
-.stage-logo.dark { background: #111; }
-.stage-logo.dark img { width: 55%; height: 55%; object-fit: contain; }
+.stage-logo img[src$="apple.svg"] { width: 55%; height: 55%; object-fit: contain; }
 .phase.now .stage-logo { box-shadow: 0 0 0 6px var(--fundo-escuro), 0 0 0 8px var(--amarelo); }
 .stage-year { font-family: var(--fonte-pixel); font-size: .6rem; color: var(--amarelo); }
 .phase-mark b { font-size: .9rem; line-height: 1.25; }
