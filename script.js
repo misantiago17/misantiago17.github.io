@@ -153,6 +153,10 @@ function initContactForm() {
 // O vídeo pausa quando a capa sai da tela.
 function initVideoCovers() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Trechos curtos em loop (ex.: trailer da loja): tocam só quando estão na tela.
+    document.querySelectorAll('video[data-loop]').forEach(video => {
+        whenVisible(video, () => { video.play().catch(() => {}); }, () => video.pause());
+    });
     document.querySelectorAll('[data-youtube]').forEach(cover => {
         let send = null;
         whenVisible(cover, () => {
