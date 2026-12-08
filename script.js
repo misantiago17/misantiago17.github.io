@@ -13,6 +13,9 @@ const PLAYABLES = [
 
 document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
+    initHeroSnakes();
+    initDarkSnakes();
+    initReveal();
     initScrollState();
     initPlayables();
     initVideoCovers();
@@ -192,3 +195,195 @@ function startVideoCover(cover) {
 
 // Versões antigas do site registravam um service worker com cache.
 // O sw.js atual se desinstala sozinho; ver README para quando apagar.
+
+// Fundo do topo: uma grade de ladrilhos bem clarinhos. "Cobrinhas" andam de
+// ladrilho em ladrilho e o mouse deixa um rastro; cada ladrilho aceso apaga devagar.
+// Só anima enquanto o topo está na tela. Com "reduzir movimento", fica só a grade parada.
+function initHeroSnakes() {
+    const canvas = document.querySelector('.hero-snakes');
+    const hero = canvas?.closest('.hero');
+    if (!canvas || !hero) return;
+
+    const ctx = canvas.getContext('2d');
+    const TILE = 22;
+    const SNAKES = 9;
+    const STEP = 0.16;        // segundos por passo da cobrinha
+    const FADE = 0.55;        // quanto o ladrilho apaga por segundo (igual à prévia aprovada)
+    const LARANJA = '240,89,19', AMARELO = '245,203,64';
+    const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let w = 0, h = 0, cols = 0, rows = 0, energy = new Float32Array(0), snakes = [];
+    let mouseX = -999, mouseY = -999, last = 0, running = false;
+
+    const randInt = (n) => Math.floor(Math.random() * n);
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = hero.clientWidth; h = hero.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cols = Math.ceil(w / TILE) + 1; rows = Math.ceil(h / TILE) + 1;
+        energy = new Float32Array(cols * rows);
+        snakes = Array.from({ length: SNAKES }, () => ({ i: randInt(cols), j: randInt(rows), d: randInt(4), t: 0 }));
+        if (still) draw();
+    }
+
+    function lightAround(x, y, radius) {
+        const ci = Math.floor(x / TILE), cj = Math.floor(y / TILE), n = Math.ceil(radius / TILE) + 1;
+        for (let j = cj - n; j <= cj + n; j++) for (let i = ci - n; i <= ci + n; i++) {
+            if (i < 0 || j < 0 || i >= cols || j >= rows) continue;
+            const e = Math.max(0, 1 - Math.hypot(i * TILE + TILE / 2 - x, j * TILE + TILE / 2 - y) / radius);
+            const k = j * cols + i;
+            if (e > energy[k]) energy[k] = e;
+        }
+    }
+
+    function draw(dt = 0) {
+        ctx.clearRect(0, 0, w, h);
+        const base = TILE - 8;
+        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+            const k = j * cols + i, e = energy[k], x = i * TILE, y = j * TILE;
+            energy[k] = Math.max(0, e - dt * FADE);
+            ctx.fillStyle = `rgba(${LARANJA},.0315)`;
+            ctx.beginPath(); ctx.roundRect(x + 4, y + 4, base, base, 3); ctx.fill();
+            if (e > 0.01) {
+                const size = (TILE - 6) * (0.6 + 0.4 * e);
+                ctx.fillStyle = `rgba(${e > 0.7 ? AMARELO : LARANJA},${Math.min(0.6, e * 0.31)})`;
+                ctx.beginPath(); ctx.roundRect(x + (TILE - size) / 2, y + (TILE - size) / 2, size, size, 3); ctx.fill();
+            }
+        }
+    }
+
+    function frame(t) {
+        if (!running) return;
+        const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+        if (mouseX > -900) lightAround(mouseX, mouseY, TILE * 2.2);
+        for (const s of snakes) {
+            s.t += dt;
+            if (s.t < STEP) continue;
+            s.t = 0;
+            if (Math.random() < 0.18) s.d = (s.d + (Math.random() < 0.5 ? 1 : 3)) % 4;
+            s.i = (s.i + DIRS[s.d][0] + cols) % cols;
+            s.j = (s.j + DIRS[s.d][1] + rows) % rows;
+            const k = s.j * cols + s.i;
+            energy[k] = Math.max(energy[k], 0.75);
+        }
+        draw(dt);
+        requestAnimationFrame(frame);
+    }
+
+    new ResizeObserver(resize).observe(hero);
+    resize();
+    if (still) return;
+
+    hero.addEventListener('pointermove', (e) => {
+        const r = hero.getBoundingClientRect();
+        mouseX = e.clientX - r.left; mouseY = e.clientY - r.top;
+    });
+    hero.addEventListener('pointerleave', () => { mouseX = mouseY = -999; });
+    whenVisible(hero,
+        () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } },
+        () => { running = false; });
+}
+
+// Seções escuras: as mesmas cobrinhas do topo, bem mais discretas para não tirar
+// a atenção dos trabalhos. As cobrinhas andam pela seção inteira e rolam junto
+// com ela; o canvas fica preso na tela e desenha só o pedaço visível.
+function initDarkSnakes() {
+    document.querySelectorAll('.dark-snakes').forEach((canvas) => {
+        const area = canvas.parentElement;
+        const ctx = canvas.getContext('2d');
+        const TILE = 22, STEP = 0.16, FADE = 0.55;
+        const LARANJA = '240,89,19', AMARELO = '245,203,64';
+        const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let w = 0, vh = 0, cols = 0, rows = 0, energy = new Float32Array(0), snakes = [];
+        let mouseX = -999, mouseY = -999, last = 0, running = false;
+        const randInt = (n) => Math.floor(Math.random() * n);
+
+        function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = area.clientWidth; vh = window.innerHeight;
+            canvas.width = w * dpr; canvas.height = vh * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            cols = Math.ceil(w / TILE) + 1; rows = Math.ceil(area.scrollHeight / TILE) + 1;
+            energy = new Float32Array(cols * rows);
+            // Mesma densidade do topo: 9 cobrinhas por tela de altura.
+            const count = Math.max(9, Math.round(9 * area.scrollHeight / Math.max(vh, 600)));
+            snakes = Array.from({ length: count }, () => ({ i: randInt(cols), j: randInt(rows), d: randInt(4), t: 0 }));
+            if (still) draw(0);
+        }
+        const offsetY = () => canvas.getBoundingClientRect().top - area.getBoundingClientRect().top;
+
+        function lightAround(x, y, radius) {
+            const ci = Math.floor(x / TILE), cj = Math.floor(y / TILE), n = Math.ceil(radius / TILE) + 1;
+            for (let j = cj - n; j <= cj + n; j++) for (let i = ci - n; i <= ci + n; i++) {
+                if (i < 0 || j < 0 || i >= cols || j >= rows) continue;
+                const e = Math.max(0, 1 - Math.hypot(i * TILE + TILE / 2 - x, j * TILE + TILE / 2 - y) / radius);
+                const k = j * cols + i;
+                if (e > energy[k]) energy[k] = e;
+            }
+        }
+
+        function draw(dt) {
+            for (let k = 0; k < energy.length; k++) if (energy[k] > 0) energy[k] = Math.max(0, energy[k] - dt * FADE);
+            ctx.clearRect(0, 0, w, vh);
+            const oy = offsetY(), j0 = Math.max(0, Math.floor(oy / TILE)), j1 = Math.min(rows - 1, Math.ceil((oy + vh) / TILE));
+            const base = TILE - 8;
+            for (let j = j0; j <= j1; j++) for (let i = 0; i < cols; i++) {
+                const e = energy[j * cols + i], x = i * TILE, y = j * TILE - oy;
+                ctx.fillStyle = 'rgba(255,255,255,.01)';
+                ctx.beginPath(); ctx.roundRect(x + 4, y + 4, base, base, 3); ctx.fill();
+                if (e > 0.01) {
+                    const size = (TILE - 6) * (0.6 + 0.4 * e);
+                    ctx.fillStyle = `rgba(${e > 0.7 ? AMARELO : LARANJA},${Math.min(0.15, e * 0.08)})`;
+                    ctx.beginPath(); ctx.roundRect(x + (TILE - size) / 2, y + (TILE - size) / 2, size, size, 3); ctx.fill();
+                }
+            }
+        }
+
+        function frame(t) {
+            if (!running) return;
+            const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+            if (mouseX > -900) lightAround(mouseX, mouseY, TILE * 2.2);
+            for (const s of snakes) {
+                s.t += dt;
+                if (s.t < STEP) continue;
+                s.t = 0;
+                if (Math.random() < 0.18) s.d = (s.d + (Math.random() < 0.5 ? 1 : 3)) % 4;
+                s.i = (s.i + DIRS[s.d][0] + cols) % cols;
+                s.j = (s.j + DIRS[s.d][1] + rows) % rows;
+                const k = s.j * cols + s.i;
+                energy[k] = Math.max(energy[k], 0.75);
+            }
+            draw(dt);
+            requestAnimationFrame(frame);
+        }
+
+        new ResizeObserver(resize).observe(area);
+        resize();
+        if (still) return;
+        area.addEventListener('pointermove', (e) => {
+            const r = area.getBoundingClientRect();
+            mouseX = e.clientX - r.left; mouseY = e.clientY - r.top;
+        });
+        area.addEventListener('pointerleave', () => { mouseX = mouseY = -999; });
+        whenVisible(area,
+            () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } },
+            () => { running = false; });
+    });
+}
+
+// Capítulos e cartões aparecem deslizando quando chegam na tela.
+function initReveal() {
+    const items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); return; }
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.15 });
+    items.forEach(el => observer.observe(el));
+}
