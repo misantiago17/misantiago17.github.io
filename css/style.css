@@ -521,7 +521,6 @@ a.mini-card:hover { transform: translateY(-4px); border-color: var(--borda-carta
 .feature-head, .feature-body { display: grid; gap: .8rem; justify-items: start; }
 .chapter-did b { color: var(--amarelo); font-weight: 600; }
 .media-hero { aspect-ratio: 16 / 9; }
-.media-banner { aspect-ratio: 1319 / 450; }
 /* Ilha de tutorial do PK XD: trecho mudo do YouTube no topo da coluna da direita */
 .island-clip { width: 100%; margin: 0; display: grid; gap: .45rem; }
 .island-clip .project-cover-video { --zoom-video: 1.12; }
