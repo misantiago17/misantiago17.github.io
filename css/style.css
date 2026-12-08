@@ -439,7 +439,13 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 1.5rem; }
 .hex-sql::before    { background-image: linear-gradient(135deg, #00758f, #f29111); }
 .hex-swift::before  { background-image: linear-gradient(135deg, #f05138, #ff8c42); }
 .hex-aws::before    { background-image: linear-gradient(135deg, #232f3e, #ff9900); }
-.hex-unity img, .hex-unreal img { filter: brightness(10) drop-shadow(0 2px 5px rgba(255, 255, 255, .2)); }
+.hex-ts::before     { background-image: linear-gradient(135deg, #3178c6, #5a9be0); }
+.hex-actions::before { background-image: linear-gradient(135deg, #2088ff, #1b5fb5); }
+.hex-claude::before { background-image: linear-gradient(135deg, #d97757, #b8532f); }
+.hex-codex::before  { background-image: linear-gradient(135deg, #10a37f, #0b6e56); }
+.hex-cursor::before { background-image: linear-gradient(135deg, #111, #3a3a3a); }
+.skill-group + .skill-group { margin-top: 2.2rem; }
+.skill-group-label { font-family: var(--fonte-pixel); font-size: .6rem; color: var(--laranja-vivo); text-align: center; margin-bottom: 1rem; }
 @media (max-width: 768px) {
     .skills { gap: 1.5rem; padding: 0; }
     .skills li { width: 80px; }
@@ -447,7 +453,7 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 1.5rem; }
     .hex-skill img, .hex-skill i { width: 26px; height: 26px; font-size: 24px; line-height: 26px; }
     .skill-name { font-size: .85rem; }
 }
-.skills-more { margin-top: 1.5rem; color: var(--texto-suave); font-size: .95rem; }
+.skills-more { margin-top: 2rem; color: var(--texto-suave); font-size: .95rem; text-align: center; }
 
 /* ---------- Projetos ---------- */
 /* Cartão escuro: usado pelos projetos, cards menores e o player de playables */
