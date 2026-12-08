@@ -548,7 +548,7 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 .arena { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: center; }
 .arena-side { display: grid; gap: .8rem; }
 .arena-phone { width: min(320px, 86vw); }
-.playables-stage { width: 100%; max-width: 1000px; display: grid; grid-template-columns: auto minmax(0, 400px); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; justify-content: center; margin-top: 1rem; }
+.playables-stage { width: 100%; max-width: 1000px; display: grid; grid-template-columns: auto minmax(0, 400px); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; justify-content: center; margin-top: 1rem; }
 .playables-play { display: grid; gap: 1.2rem; justify-items: center; width: 100%; max-width: 340px; min-width: 0; }
 .playables-play .arena-phone { width: 100%; max-width: 320px; }
 .game-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; width: 100%; }
@@ -557,7 +557,7 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 .game-pick .media-label { padding: 0; font-size: inherit; color: inherit; text-align: left; line-height: 1.15; }
 .game-pick:hover, .game-pick:focus-visible { transform: translateY(-2px); border-color: var(--laranja-vivo); outline: none; }
 .game-pick[aria-pressed="true"] { border-color: var(--amarelo); background: rgba(255, 200, 0, .1); }
-.playables-info { text-align: left; min-width: 0; }
+.playables-info { text-align: left; min-width: 0; padding-top: 3.6rem; }
 .playables-label { font-family: var(--fonte-pixel, monospace); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-vivo); margin: 0 0 .9rem; }
 .playables-did { margin: 0; gap: .6rem; }
 .arena-phone .player-title { font-size: .9rem; text-align: left; }
@@ -637,7 +637,7 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
     .chapter-flip .chapter-stage { order: 0; }
     .arena { grid-template-columns: minmax(0, 1fr); }
     .playables-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-    .playables-info { max-width: 520px; }
+    .playables-info { max-width: 520px; padding-top: 0; }
     .arena-phone { order: -1; justify-self: center; }
     .rv-l, .rv-r { transform: translateY(40px); }
 }
