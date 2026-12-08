@@ -366,23 +366,16 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 1.5rem; }
 .about-text > p + p { margin-top: 1rem; }
 .about-text > p:not(.section-tag) { color: var(--texto-suave); }
 
-.facts {
-    display: grid; grid-template-columns: 1fr 1.7fr; gap: 1rem;
-    margin-top: 2rem;
-    padding: 1.4rem;
-    background: var(--fundo-alt);
-    border-radius: var(--raio);
-}
-.facts dt { font-size: .8rem; color: var(--texto-suave); }
-.facts dt i { color: var(--laranja-vivo); margin-right: .3rem; }
-.facts dd { font-weight: 600; overflow-wrap: anywhere; }
-.facts dd a { color: inherit; text-decoration: none; }
-.facts dd a:hover { color: var(--laranja-vivo); }
+.facts { display: grid; gap: .75rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #EADFCF; }
+.facts li { display: flex; align-items: center; gap: .8rem; }
+.facts i { width: 1.1rem; flex-shrink: 0; text-align: center; color: var(--laranja-vivo); }
+.lang-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.lang-chip { font-size: .8rem; padding: .2rem .7rem; border-radius: 999px; background: var(--fundo-alt); border: 1px solid #F1DCC3; white-space: nowrap; }
+.lang-chip b { font-weight: 600; }
 
 @media (max-width: 860px) {
     .about-grid { grid-template-columns: 1fr; }
     .about-photo { max-width: 420px; margin-inline: auto; }
-    .facts { grid-template-columns: 1fr; }
 }
 
 /* ---------- Experiência ---------- */
