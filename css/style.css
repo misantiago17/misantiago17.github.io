@@ -560,7 +560,8 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 .playables-info { text-align: left; min-width: 0; padding-top: 3.6rem; }
 .playables-label { font-family: var(--fonte-pixel, monospace); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-vivo); margin: 0 0 .9rem; }
 .playables-did { margin: 0; gap: .6rem; }
-.arena-phone .player-title { font-size: .9rem; text-align: left; }
+.arena-phone .player-title { font-size: .95rem; text-align: center; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arena-phone .player-header { justify-content: flex-end; padding: .5rem .9rem; }
 .arena-phone .player-header, .arena-phone .player-controls { padding: .6rem .9rem; }
 .arena-phone .player { border-radius: 30px; box-shadow: 0 0 0 6px #1d1d1d, 0 25px 60px rgba(240, 89, 19, .25); }
 .arena-phone .player-screen { aspect-ratio: 9 / 16; }

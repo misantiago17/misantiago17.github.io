@@ -93,7 +93,7 @@ function initPlayables() {
     const dotsBox = player.querySelector('.player-dots');
     let current = 0;
 
-    const dots = PLAYABLES.map((game, i) => {
+    const dots = !dotsBox ? [] : PLAYABLES.map((game, i) => {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'player-dot';
