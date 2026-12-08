@@ -193,7 +193,12 @@ function startVideoCover(cover) {
         let msg;
         try { msg = JSON.parse(e.data); } catch { return; }
         const state = msg.info?.playerState;
-        if (state === 1) cover.classList.add('playing');
+        if (state === 1 && !cover.classList.contains('playing')) {
+            cover.classList.add('playing');
+            // Legendas ficam por cima do jogo; desliga as do player (as do próprio vídeo não dá).
+            send('unloadModule', ['captions']);
+            send('unloadModule', ['cc']);
+        }
         const passedEnd = to && msg.info?.currentTime > Number(to);
         if (state === 0 || passedEnd) { send('seekTo', [Number(from), true]); send('playVideo'); }
     });
