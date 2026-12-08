@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261208m">
+    <link rel="stylesheet" href="css/style.css?v=20261208n">
 </head>
 <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -238,7 +238,7 @@
                             <p class="chapter-tag">Playable ads</p>
                             <h3>Playables da Wildlife</h3>
                             <p class="project-role">Gameplay Engineer · Wildlife Studios · 2021–2023</p>
-                            <p class="chapter-line">Playable ads são jogos curtos em HTML5 que funcionam como anúncio. Em dois anos fiz 193 deles, para 9 jogos da Wildlife. Escolha um jogo embaixo da tela e jogue aqui.</p>
+                            <p class="chapter-line">Playable ads são jogos curtos em HTML5 que funcionam como anúncio. Em dois anos fiz 193 deles, para 9 jogos da Wildlife. Jogue aqui e use as setas para trocar de jogo.</p>
                         </div>
                         <div class="chapter-stats reveal rv-u reveal-d2"><div><b>193</b><small>playables</small></div><div><b>9</b><small>jogos atendidos</small></div><div><b>top 10</b><small>criadores de playables do mundo</small></div><div><b>~50%</b><small>da receita de conversão da empresa</small></div></div>
                         <div class="playables-stage">
@@ -252,14 +252,14 @@
                             <iframe title="Playable ad" src="about:blank" allow="autoplay; fullscreen" loading="lazy"></iframe>
                             <div class="player-loading"><span class="loader" aria-hidden="true"></span><p>Carregando jogo…</p></div>
                         </div>
-                        <div class="player-controls">
-                            <button type="button" class="icon-btn" data-prev aria-label="Jogo anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-                            <h3 class="player-title" aria-live="polite">Carregando…</h3>
-                            <button type="button" class="icon-btn" data-next aria-label="Próximo jogo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                        <div class="player-controls game-switch">
+                            <button type="button" class="game-arrow" data-prev aria-label="Jogo anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                            <div class="game-now"><h3 class="player-title" aria-live="polite">Carregando…</h3><span class="game-count" data-count></span></div>
+                            <button type="button" class="game-arrow game-arrow-next" data-next aria-label="Próximo jogo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                         </div>
                     </div>
                             </div>
-                                <div class="game-picks" role="group" aria-label="Escolher jogo"><button type="button" class="game-pick" data-play="0"><img src="assets/images/playables/battletanks.jpg" alt="Playable de Battle Tanks" width="72" height="128" loading="lazy"><span class="media-label">Battle Tanks</span></button><button type="button" class="game-pick" data-play="1"><img src="assets/images/playables/tennisclash.jpg" alt="Playable de Tennis Clash" width="72" height="128" loading="lazy"><span class="media-label">Tennis Clash</span></button><button type="button" class="game-pick" data-play="2"><img src="assets/images/playables/sniper3d.jpg" alt="Playable de Sniper 3D" width="72" height="128" loading="lazy"><span class="media-label">Sniper 3D</span></button><button type="button" class="game-pick" data-play="3"><img src="assets/images/playables/zoba.jpg" alt="Playable de Zooba" width="72" height="128" loading="lazy"><span class="media-label">Zooba</span></button><button type="button" class="game-pick" data-play="4"><img src="assets/images/playables/gildedgardens.jpg" alt="Playable de Gilded Gardens" width="72" height="128" loading="lazy"><span class="media-label">Gilded Gardens</span></button><button type="button" class="game-pick" data-play="5"><img src="assets/images/playables/colorbynumber.jpg" alt="Playable de Color by Number" width="72" height="128" loading="lazy"><span class="media-label">Color by Number</span></button><button type="button" class="game-pick" data-play="6"><img src="assets/images/playables/afksoccer.jpg" alt="Playable de AFK Soccer" width="72" height="128" loading="lazy"><span class="media-label">AFK Soccer</span></button><button type="button" class="game-pick" data-play="7"><img src="assets/images/playables/skywarriors.jpg" alt="Playable de Sky Warriors" width="72" height="128" loading="lazy"><span class="media-label">Sky Warriors</span></button></div>
+                                <p class="game-hint"><span class="game-key" aria-hidden="true">◀</span><span class="game-key" aria-hidden="true">▶</span> Troque de jogo nas setas. São 8 jogos diferentes.</p>
                             </div>
                             <div class="playables-info reveal rv-r reveal-d2">
                                 <ul class="chapter-did playables-did">
@@ -428,6 +428,6 @@
 
     <a href="#inicio" class="back-to-top" aria-label="Voltar ao topo"><i class="fas fa-chevron-up" aria-hidden="true"></i></a>
 
-    <script src="script.js?v=20261208m"></script>
+    <script src="script.js?v=20261208n"></script>
 </body>
 </html>

@@ -91,6 +91,7 @@ function initPlayables() {
     const title = player.querySelector('.player-title');
     const loading = player.querySelector('.player-loading');
     const dotsBox = player.querySelector('.player-dots');
+    const counter = player.querySelector('[data-count]');
     let current = 0;
 
     const dots = !dotsBox ? [] : PLAYABLES.map((game, i) => {
@@ -106,6 +107,7 @@ function initPlayables() {
     function load() {
         const game = PLAYABLES[current];
         title.textContent = game.title;
+        if (counter) counter.textContent = `${current + 1} / ${PLAYABLES.length}`;
         dots.forEach((d, j) => d.setAttribute('aria-pressed', String(j === current)));
         document.querySelectorAll('[data-play]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.play) === current)));
         loading.hidden = false;
@@ -131,6 +133,15 @@ function initPlayables() {
         const screen = player.querySelector('.player-screen');
         if (document.fullscreenElement) document.exitFullscreen();
         else screen.requestFullscreen();
+    });
+
+    // Setas do teclado trocam de jogo enquanto o player está na tela.
+    let inView = false;
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: .5 }).observe(player);
+    document.addEventListener('keydown', e => {
+        if (!inView || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
     });
 
     // Os cartões em volta do celular também trocam o jogo.
