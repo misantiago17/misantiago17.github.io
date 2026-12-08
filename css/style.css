@@ -523,6 +523,8 @@ a.mini-card:hover { transform: translateY(-4px); border-color: var(--borda-carta
 .feature-intro, .feature-body { display: grid; gap: .8rem; justify-items: start; }
 .feature-intro .chapter-line { max-width: 70ch; }
 .feature-numbers { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+#kingdom-brawl .feature-head { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: clamp(1.5rem, 4vw, 3rem); }
+@media (max-width: 700px) { #kingdom-brawl .feature-head { grid-template-columns: minmax(0, 1fr); } }
 .chapter-did b { color: var(--amarelo); font-weight: 600; }
 .media-hero { aspect-ratio: 16 / 9; }
 /* Ilha de tutorial do PK XD: trecho mudo do YouTube no topo da coluna da direita */
