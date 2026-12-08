@@ -492,6 +492,7 @@ a.mini-card:hover { transform: translateY(-4px); border-color: var(--borda-carta
 }
 .project-link:hover i { transform: translateX(4px); }
 .project-link i { transition: transform .2s ease; }
+.project-link + .project-link { display: flex; width: fit-content; margin-top: .5rem; }
 
 /* Mídia: imagem, GIF ou vídeo. Se a imagem não carregar, fica o fundo animado com o nome. */
 .media {
