@@ -478,7 +478,7 @@ a.mini-card:hover { transform: translateY(-4px); border-color: var(--borda-carta
 .chapter-flip .chapter-stage { order: 2; }
 .chapter-stage { display: grid; gap: .8rem; }
 .chapter-text { display: grid; gap: .8rem; justify-items: start; }
-.chapter h3, .chapter-center h3, .beyond h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; }
+.chapter h3, .chapter-center h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; }
 .chapter-tag { font-family: var(--fonte-pixel); font-size: .6rem; color: var(--laranja-vivo); }
 .chapter-line { color: var(--texto-claro-suave); }
 .project-role { color: var(--amarelo); font-size: .95rem; }
@@ -534,56 +534,59 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 .arena-phone .player-screen { aspect-ratio: 9 / 16; }
 .chapter-center .chapter-stats { justify-content: center; }
 
-/* Além dos jogos */
-/* Experiência: mapa da carreira, como uma seleção de fases. Os nós são ladrilhos como os das cobrinhas. */
-.career { margin-bottom: clamp(3rem, 7vw, 5rem); }
-.career-map { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .5rem; }
-.career-map::before {
-    content: ""; position: absolute; left: 6%; right: 6%; top: calc(.6rem + 13px); height: 2px;
-    background: repeating-linear-gradient(90deg, rgba(245, 203, 64, .45) 0 8px, transparent 8px 16px);
-}
-.stage a {
-    position: relative; display: grid; justify-items: center; align-content: start; text-align: center; gap: .45rem;
-    height: 100%; padding: .6rem .4rem 1rem; border-radius: var(--raio);
-    color: var(--texto-claro); text-decoration: none;
-    transition: background-color .2s ease, transform .2s ease;
-}
-.stage a:hover, .stage a:focus-visible { background: var(--cartao-escuro); transform: translateY(-4px); }
-.stage-node {
-    width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center;
-    background: var(--laranja-vivo); color: #fff; font-size: .75rem;
-    box-shadow: 0 0 0 6px var(--fundo-escuro), 0 0 18px rgba(240, 89, 19, .45);
-    transition: transform .2s ease;
-}
-.stage a:hover .stage-node { transform: scale(1.15); }
-.stage.side .stage-node { background: var(--fundo-escuro); border: 2px solid #5a5a5a; color: var(--texto-claro-suave); box-shadow: 0 0 0 6px var(--fundo-escuro); }
-.stage.now .stage-node { border-color: var(--amarelo); color: var(--amarelo); box-shadow: 0 0 0 6px var(--fundo-escuro), 0 0 18px rgba(245, 203, 64, .35); }
-.stage-year { font-family: var(--fonte-pixel); font-size: .55rem; color: var(--amarelo); margin-top: .2rem; }
-.stage b { font-size: .85rem; line-height: 1.25; }
-.stage small { font-size: .75rem; line-height: 1.35; color: var(--texto-claro-suave); }
-.stage em { font-style: normal; font-family: var(--fonte-pixel); font-size: .5rem; color: var(--amarelo); }
-.career-legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem 1.4rem; margin-top: 1.2rem; font-size: .8rem; color: var(--texto-claro-suave); }
+/* Experiência: linha da carreira na vertical, ao lado dos capítulos.
+   A fase atual fica em cima e a primeira embaixo. O marcador de cada fase acompanha a rolagem. */
+.career { margin-bottom: clamp(1rem, 3vw, 2rem); }
+.career-legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem 1.4rem; margin-top: -1.5rem; font-size: .8rem; color: var(--texto-claro-suave); }
 .career-legend span { display: inline-flex; align-items: center; gap: .45rem; }
 .stage-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--laranja-vivo); }
 .stage-dot.side { background: transparent; border: 2px solid #5a5a5a; }
 .career-legend a { color: var(--amarelo); font-weight: 600; text-decoration: none; }
+
+.journey { position: relative; }
+.journey::before {
+    content: ""; position: absolute; left: 12px; top: clamp(3rem, 7vw, 5rem); bottom: 0; width: 2px;
+    background: repeating-linear-gradient(180deg, rgba(245, 203, 64, .45) 0 8px, transparent 8px 16px);
+}
+.phase { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
+.phase + .phase { border-top: 1px solid rgba(255, 255, 255, .06); }
+.phase > article { border-top: 0; }
+.phase-mark {
+    position: sticky; top: 100px; align-self: start;
+    margin-top: clamp(3rem, 7vw, 5rem);
+    display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: .9rem; row-gap: .2rem; align-items: center;
+    color: var(--texto-claro); text-decoration: none;
+    opacity: .45; transition: opacity .4s ease;
+}
+.phase-mark .stage-node { grid-row: 1 / span 4; align-self: start; }
+.phase-mark > :not(.stage-node) { grid-column: 2; }
+.phase.active .phase-mark, .phase-mark:hover, .phase-mark:focus-visible { opacity: 1; }
+.phase.active .stage-node { transform: scale(1.15); }
+.stage-node {
+    width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center;
+    background: var(--laranja-vivo); color: #fff; font-size: .75rem;
+    box-shadow: 0 0 0 6px var(--fundo-escuro), 0 0 18px rgba(240, 89, 19, .45);
+    transition: transform .3s ease;
+}
+.phase.side .stage-node { background: var(--fundo-escuro); border: 2px solid #5a5a5a; color: var(--texto-claro-suave); box-shadow: 0 0 0 6px var(--fundo-escuro); }
+.phase.now .stage-node { border-color: var(--amarelo); color: var(--amarelo); box-shadow: 0 0 0 6px var(--fundo-escuro), 0 0 18px rgba(245, 203, 64, .35); }
+.stage-year { font-family: var(--fonte-pixel); font-size: .6rem; color: var(--amarelo); }
+.phase-mark b { font-size: .9rem; line-height: 1.25; }
+.phase-mark small { font-size: .78rem; line-height: 1.35; color: var(--texto-claro-suave); }
+.phase-mark em { font-style: normal; font-family: var(--fonte-pixel); font-size: .5rem; color: var(--amarelo); }
 @media (max-width: 900px) {
-    .career-map { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 150px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; }
-    .career-map::before { left: 75px; right: auto; width: calc(150px * 7 + .5rem * 7); }
-    .stage { scroll-snap-align: start; }
+    .journey::before { top: 2.5rem; }
+    .phase { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .phase-mark { position: relative; top: auto; margin-top: 2.5rem; opacity: 1; }
+    .phase > article { margin-left: 40px; padding-top: 1.5rem; }
 }
 
-/* Capítulo curto, sem mídia (Gazeus). */
+/* Capítulo curto, sem mídia (Gazeus, Evolution, Apple). */
 .chapter-compact { display: flex; gap: 1.4rem; align-items: flex-start; padding: clamp(2.5rem, 6vw, 4rem) 0; border-top: 1px solid rgba(255, 255, 255, .06); }
 .chapter-compact h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; }
+.compact-icon.side { background: rgba(245, 203, 64, .12); color: var(--amarelo); }
 .compact-icon { flex-shrink: 0; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: rgba(240, 89, 19, .14); color: var(--laranja-vivo); font-size: 1.3rem; }
 
-.beyond { padding-top: clamp(3rem, 7vw, 5rem); margin-top: 3rem; border-top: 1px solid rgba(255, 255, 255, .06); }
-.beyond-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
-.beyond-card { background: var(--cartao-escuro); border: 1px solid var(--borda-cartao); border-radius: var(--raio); padding: 1.3rem; display: grid; gap: .5rem; align-content: start; }
-.beyond-card h4 { font-size: 1.1rem; }
-.beyond-card p:last-child { color: var(--texto-claro-suave); font-size: .9rem; }
-.beyond-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(245, 203, 64, .12); color: var(--amarelo); font-size: 1.1rem; }
 
 /* Aparecer ao rolar (script.js põe .in quando o elemento chega na tela) */
 .reveal { opacity: 0; transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
