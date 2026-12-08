@@ -357,6 +357,12 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 1.5rem; }
 }
 .about-photo img { border-radius: var(--raio); box-shadow: var(--sombra); }
 .about-photo figcaption { font-size: .85rem; color: var(--texto-suave); text-align: center; margin-top: .8rem; }
+.press { margin-top: 1.2rem; padding: 1rem 1.2rem; background: var(--fundo-alt); border-radius: var(--raio); }
+.press-title { font-family: var(--fonte-pixel); font-size: .6rem; color: var(--laranja-vivo); margin-bottom: .6rem; }
+.press ul { display: grid; gap: .6rem; }
+.press a { display: block; font-size: .85rem; color: var(--texto); line-height: 1.4; }
+.press a:hover { color: var(--laranja-vivo); }
+.press a span { display: block; font-size: .75rem; color: var(--texto-suave); margin-top: .15rem; }
 .about-text > p + p { margin-top: 1rem; }
 .about-text > p:not(.section-tag) { color: var(--texto-suave); }
 
