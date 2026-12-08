@@ -181,6 +181,7 @@ function startVideoCover(cover) {
     frame.tabIndex = -1;
     frame.setAttribute('aria-hidden', 'true');
     cover.appendChild(frame);
+    cover.classList.add('loading');
 
     // O player avisa estado e tempo por postMessage. Quando o trecho acaba (estado 0)
     // ou o tempo passa do fim (o YouTube só respeita o "end" na primeira vez),
@@ -196,6 +197,7 @@ function startVideoCover(cover) {
         const state = msg.info?.playerState;
         if (state === 1) {
             clearTimeout(hideTimer);
+            cover.classList.remove('loading');
             if (!cover.classList.contains('playing')) {
                 cover.classList.add('playing');
                 // Legendas ficam por cima do jogo; desliga as do player (as do próprio vídeo não dá).
@@ -205,7 +207,10 @@ function startVideoCover(cover) {
         } else if (state !== undefined && state !== 0) {
             // Anúncio ou carregamento longo: a capa volta a cobrir o player até o trecho tocar de novo.
             clearTimeout(hideTimer);
-            hideTimer = setTimeout(() => cover.classList.remove('playing'), 800);
+            hideTimer = setTimeout(() => {
+                cover.classList.remove('playing');
+                cover.classList.add('loading');
+            }, 800);
         }
         const passedEnd = to && msg.info?.currentTime > Number(to);
         if (state === 0 || passedEnd) { send('seekTo', [Number(from), true]); send('playVideo'); }
