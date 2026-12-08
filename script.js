@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initDarkSnakes();
     initSeamSnakes();
     initReveal();
+    initJourney();
     initScrollState();
     initPlayables();
     initVideoCovers();
@@ -496,4 +497,14 @@ function initReveal() {
         });
     }, { threshold: 0.15 });
     items.forEach(el => observer.observe(el));
+}
+
+// Linha da carreira: acende o marcador da fase que está no meio da tela.
+function initJourney() {
+    const phases = document.querySelectorAll('.phase');
+    if (!phases.length || !('IntersectionObserver' in window)) { phases.forEach(p => p.classList.add('active')); return; }
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => entry.target.classList.toggle('active', entry.isIntersecting));
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    phases.forEach(p => observer.observe(p));
 }
