@@ -30,9 +30,9 @@
             </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#experiencia">Experiência</a></li>
                 <li><a href="#habilidades">Habilidades</a></li>
-                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#experiencia">Experiência</a></li>
+                <li><a href="#jogos">Projetos</a></li>
                 <li><a href="#playables">Playables</a></li>
                 <li><a href="#contato" class="nav-cta">Contato</a></li>
             </ul>
@@ -108,46 +108,6 @@
             </div>
         </section>
 
-        <!-- ============ EXPERIÊNCIA ============ -->
-        <section class="section section-alt" id="experiencia">
-            <div class="container">
-                <p class="section-tag">Carreira</p>
-                <h2>Experiência</h2>
-                <ol class="timeline">
-                    <li>
-                        <p class="timeline-period">07/2026 – atual</p>
-                        <h3>Senior Full Stack Engineer · Evolution Group</h3>
-                        <p>Construo sistemas de negócio com IA para empresas clientes, em vários projetos ao mesmo tempo, falando direto com os clientes da descoberta ao acompanhamento. Desenvolvo pipelines de dados, relatórios e automações em Python e SQL, cuido de CI/CD, releases e monitoramento em produção, e reviso código do time.</p>
-                    </li>
-                    <li>
-                        <p class="timeline-period">06/2025 – 09/2026</p>
-                        <h3>Software Engineer II · Afterverse</h3>
-                        <p>Desenvolvi features e variações para o PK XD, jogo de mundo aberto com mais de 500 milhões de downloads, lançadas como testes A/B para jogadores ao vivo. Trabalhei com o time de dados para interpretar os experimentos e orientar as prioridades do jogo, e participei da reestruturação do onboarding.</p>
-                    </li>
-                    <li>
-                        <p class="timeline-period">10/2023 – 03/2025</p>
-                        <h3>Gameplay Engineer · Fortis Game Studios</h3>
-                        <p>Trabalhei no sistema de batalha central de Kingdom Brawl, implementando habilidades de heróis e features de gameplay a partir do feedback de testers e game designers. Melhorei a performance do jogo em cerca de 30% convertendo grafos em código C# e refatorando partes do sistema.</p>
-                    </li>
-                    <li>
-                        <p class="timeline-period">08/2021 – 09/2023</p>
-                        <h3>Gameplay Engineer · Wildlife Studios</h3>
-                        <p>Criei mais de 190 playables para jogos como Zooba, Sniper 3D e Tennis Clash, com foco em conversão e qualidade de gameplay, em ciclos curtos de 3 a 10 dias. Fiz parte de um time de playables entre os 10 melhores do mundo, responsável por cerca de 50% da receita de conversão da empresa.</p>
-                    </li>
-                    <li>
-                        <p class="timeline-period">10/2018 – 08/2021</p>
-                        <h3>Unity Game Developer · Nest Game Studio</h3>
-                        <p>Cofundei um estúdio independente que recebeu R$ 60 mil de investimento do programa Startup Rio. Fui a única programadora do Fireflies e do Dash Dash Attack! e participei da ideação, programação e entrega de demos e jogos publicados no itch.io do estúdio.</p>
-                    </li>
-                    <li>
-                        <p class="timeline-period">2016 – 2021</p>
-                        <h3>Início da carreira</h3>
-                        <p>Estagiária de QA na Gazeus Games (2020–2021), cuidando da qualidade do Buraco Jogatina e iniciando os testes automatizados. Programadora líder no Prisma Game Lab (2017–2020), o laboratório de jogos da PUC-Rio, com times de até 60 pessoas. Desenvolvedora iOS na Apple Developer Academy (2016–2017), criando apps e jogos para iOS, watchOS, Apple TV e AR.</p>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
         <!-- ============ HABILIDADES ============ -->
         <section class="section" id="habilidades">
             <div class="container">
@@ -176,14 +136,34 @@
         <section class="section section-dark" id="projetos">
             <canvas class="dark-snakes" aria-hidden="true"></canvas>
             <div class="container">
-                <header class="dark-header reveal rv-u">
+                <!-- Experiência: mapa da carreira. Cada fase leva ao capítulo daquele trabalho. -->
+                <div class="career" id="experiencia">
+                    <header class="dark-header reveal rv-u">
+                        <p class="section-tag">Experiência</p>
+                        <h2>Fases da <span class="highlight">carreira</span></h2>
+                        <p class="section-intro">De 2016 até hoje. Escolha uma fase para ver o que eu fiz.</p>
+                    </header>
+                    <ol class="career-map reveal rv-u">
+                        <li class="stage side"><a href="#apple"><span class="stage-node"><i class="fab fa-apple" aria-hidden="true"></i></span><span class="stage-year">2016</span><b>Apple Developer Academy</b><small>Desenvolvedora iOS</small></a></li>
+                        <li class="stage"><a href="#prisma"><span class="stage-node"></span><span class="stage-year">2017</span><b>Prisma Game Lab</b><small>Programadora líder</small></a></li>
+                        <li class="stage"><a href="#nest"><span class="stage-node"></span><span class="stage-year">2018</span><b>Nest Game Studio</b><small>Cofundadora</small></a></li>
+                        <li class="stage"><a href="#gazeus"><span class="stage-node"></span><span class="stage-year">2020</span><b>Gazeus Games</b><small>QA</small></a></li>
+                        <li class="stage"><a href="#playables"><span class="stage-node"></span><span class="stage-year">2021</span><b>Wildlife Studios</b><small>Gameplay Engineer · playables</small></a></li>
+                        <li class="stage"><a href="#kingdom-brawl"><span class="stage-node"></span><span class="stage-year">2023</span><b>Fortis Game Studios</b><small>Gameplay Engineer · Kingdom Brawl</small></a></li>
+                        <li class="stage"><a href="#pk-xd"><span class="stage-node"></span><span class="stage-year">2025</span><b>Afterverse</b><small>Software Engineer II · PK XD</small></a></li>
+                        <li class="stage side now"><a href="#evolution"><span class="stage-node"><i class="fas fa-robot" aria-hidden="true"></i></span><span class="stage-year">2026</span><b>Evolution Group</b><small>Senior Full Stack · IA</small><em>agora</em></a></li>
+                    </ol>
+                    <p class="career-legend reveal rv-u"><span><i class="stage-dot" aria-hidden="true"></i> jogos</span><span><i class="stage-dot side" aria-hidden="true"></i> missões paralelas</span><a href="assets/cv-michelle-santiago.pdf" download>Currículo completo (PDF, inglês) <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+                </div>
+
+                <header class="dark-header reveal rv-u" id="jogos">
                     <p class="section-tag">Projetos</p>
                     <h2>Jogos em <span class="highlight">destaque</span> <span class="blink" aria-hidden="true">_</span></h2>
                     <p class="section-intro">Uma fase de cada vez: o que eu fiz em cada jogo.</p>
                 </header>
 
                 <!-- TODO(Michelle): os quadros "GIF: ..." são lugares marcados para as suas mídias. -->
-                <article class="chapter">
+                <article class="chapter" id="kingdom-brawl">
                     <div class="chapter-stage reveal rv-l"><div class="media project-cover-video" data-youtube="8H039U7NZr8" data-start="318" data-end="348"><img src="https://i.ytimg.com/vi/8H039U7NZr8/maxresdefault.jpg" alt="Batalha no jogo Kingdom Brawl" width="1280" height="720" loading="lazy" onerror="this.remove()"><span class="media-label">Vídeo: batalha do Kingdom Brawl</span></div><div class="media-strip" style="--n:2"><div class="media media-ph"><span class="media-label"><i class="fas fa-play" aria-hidden="true"></i>GIF: uma habilidade de herói</span></div><div class="media media-ph"><span class="media-label"><i class="fas fa-play" aria-hidden="true"></i>GIF: antes e depois da otimização</span></div></div></div>
                     <div class="chapter-text reveal rv-r reveal-d1">
                         <p class="chapter-tag">Combate</p>
@@ -197,7 +177,7 @@
                     </div>
                 </article>
 
-                <article class="chapter chapter-flip">
+                <article class="chapter chapter-flip" id="pk-xd">
                     <div class="chapter-stage reveal rv-r"><a class="media" href="https://play.google.com/store/apps/details?id=com.movile.playkids.pkxd" target="_blank" rel="noopener"><img src="https://play-lh.googleusercontent.com/NbBCJBiuE5NGBugS1tJupONuR_7GpXoiUFDqot8qiiuH7-I648U3GsFw7OmeVfuLoSexZrZM15dfd000Pe1aT7E=w1280-h720" alt="Tela do jogo PK XD" width="800" height="450" loading="lazy" onerror="this.remove()"><span class="media-label">PK XD</span></a><div class="media-strip" style="--n:2"><div class="media media-ph"><span class="media-label"><i class="fas fa-play" aria-hidden="true"></i>GIF: uma feature sua no jogo</span></div><div class="media media-ph"><span class="media-label"><i class="fas fa-play" aria-hidden="true"></i>GIF: o onboarding novo</span></div></div></div>
                     <div class="chapter-text reveal rv-l reveal-d1">
                         <p class="chapter-tag">Live ops</p>
@@ -242,7 +222,7 @@
                     <div class="chapter-stats reveal rv-u reveal-d2"><div><b>190+</b><small>playables</small></div><div><b>top 10</b><small>criadores de playables do mundo</small></div><div><b>~50%</b><small>da receita de conversão da empresa</small></div></div>
                     <p class="chapter-line reveal rv-u reveal-d3">Ciclos curtos de 3 a 10 dias, com foco em conversão e qualidade de gameplay.</p>
                 </article>
-                <article class="chapter">
+                <article class="chapter" id="nest">
                     <div class="chapter-stage reveal rv-l"><a class="media" href="https://nestgamestudio.itch.io/fireflies" target="_blank" rel="noopener"><img src="https://img.itch.zone/aW1hZ2UvMzAwNzEzLzE0NzcwNjEuZ2lm/315x250%23c/AXol3Z.gif" alt="Tela do jogo Fireflies" width="315" height="250" loading="lazy" onerror="this.remove()"><span class="media-label">Fireflies</span></a><div class="media-strip" style="--n:2"><a class="media" href="https://nestgamestudio.itch.io/dash-dash-attack" target="_blank" rel="noopener"><img src="https://img.itch.zone/aW1nLzUxNzQ0NzcuZ2lm/315x250%23c/DhOBCZ.gif" alt="Capa do jogo Dash Dash Attack" width="315" height="250" loading="lazy" onerror="this.remove()"><span class="media-label">Dash Dash Attack!</span></a><div class="media media-ph"><span class="media-label"><i class="fas fa-play" aria-hidden="true"></i>Vídeo: Fireflies no vídeo do criador da jam</span></div></div></div>
                     <div class="chapter-text reveal rv-r reveal-d1">
                         <p class="chapter-tag">Indie</p>
@@ -257,7 +237,7 @@
                     </div>
                 </article>
 
-                <article class="chapter chapter-flip">
+                <article class="chapter chapter-flip" id="prisma">
                     <div class="chapter-stage reveal rv-r"><a class="media" href="https://prismagamelab.itch.io/otto-no-templo-de-carafi" target="_blank" rel="noopener"><img src="https://img.itch.zone/aW1hZ2UvMjg2MTA3LzE0MDc5ODIucG5n/315x250%23c/YPoKCq.png" alt="Tela do jogo Otto no Templo de Caráfi" width="315" height="250" loading="lazy" onerror="this.remove()"><span class="media-label">Otto no Templo de Caráfi</span></a><div class="media-strip" style="--n:3"><a class="media" href="https://prismagamelab.itch.io/unidos-do-canarinho" target="_blank" rel="noopener"><img src="https://img.itch.zone/aW1nLzE4NzY1MDQucG5n/315x250%23c/09bK4Z.png" alt="Tela do jogo Unidos do Canarinho" width="315" height="250" loading="lazy" onerror="this.remove()"><span class="media-label">Unidos do Canarinho</span></a><a class="media" href="https://prismagamelab.itch.io/fisicaparaheroisvol1" target="_blank" rel="noopener"><img src="https://img.itch.zone/aW1hZ2UvMjM2OTkwLzExMjcyNzIucG5n/315x250%23c/G1UlGx.png" alt="Tela do jogo Física para Heróis" width="315" height="250" loading="lazy" onerror="this.remove()"><span class="media-label">Física para Heróis</span></a><a class="media" href="https://prismagamelab.itch.io/eerienight" target="_blank" rel="noopener"><img src="https://img.itch.zone/aW1hZ2UvMjIxMzIxLzEwNDUzNTcucG5n/315x250%23c/%2B8dHA6.png" alt="Tela do jogo Eerie Night" width="315" height="250" loading="lazy" onerror="this.remove()"><span class="media-label">Eerie • Night</span></a></div></div>
                     <div class="chapter-text reveal rv-l reveal-d1">
                         <p class="chapter-tag">Laboratório</p>
@@ -268,6 +248,16 @@
                         <ul class="chapter-did"><li>Programação líder em Unidos do Canarinho e Física para Heróis</li><li>Mecânica de camuflagem e shaders em Otto no Templo de Caráfi</li><li>Eerie • Night, feito só por mulheres do laboratório</li></ul>
                         <ul class="tags"><li>Unity</li><li>C#</li></ul>
                         <a class="project-link" href="https://prismagamelab.itch.io" target="_blank" rel="noopener">Ver no itch.io <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="chapter-compact reveal rv-u" id="gazeus">
+                    <span class="compact-icon"><i class="fas fa-bug" aria-hidden="true"></i></span>
+                    <div class="chapter-text">
+                        <p class="chapter-tag">Qualidade</p>
+                        <h3>Buraco Jogatina</h3>
+                        <p class="project-role">Estagiária de QA · Gazeus Games · 2020–2021</p>
+                        <p class="chapter-line">Cuidei da qualidade do Buraco Jogatina e comecei os testes automatizados do jogo.</p>
                     </div>
                 </article>
 
@@ -334,9 +324,8 @@
                         <h3>Além dos jogos</h3>
                     </header>
                     <div class="beyond-grid">
-                        <div class="beyond-card reveal rv-u reveal-d1"><span class="beyond-icon"><i class="fas fa-robot" aria-hidden="true"></i></span><h4>Evolution Group</h4><p class="project-role">Senior Full Stack Engineer · 2026–hoje</p><p>Sistemas de negócio com IA para empresas clientes, da descoberta ao acompanhamento. Pipelines de dados, relatórios e automações em Python e SQL, CI/CD e monitoramento em produção.</p></div>
-                        <div class="beyond-card reveal rv-u reveal-d2"><span class="beyond-icon"><i class="fab fa-apple" aria-hidden="true"></i></span><h4>Apple Developer Academy</h4><p class="project-role">Desenvolvedora iOS · 2016–2017</p><p>Apps e jogos para iOS, watchOS, Apple TV e realidade aumentada, seguindo as diretrizes de interface da Apple.</p></div>
-                        <div class="beyond-card reveal rv-u reveal-d3"><span class="beyond-icon"><i class="fas fa-bug" aria-hidden="true"></i></span><h4>Gazeus Games</h4><p class="project-role">Estagiária de QA · 2020–2021</p><p>Qualidade do Buraco Jogatina e início dos testes automatizados.</p></div>
+                        <div class="beyond-card reveal rv-u reveal-d1" id="evolution"><span class="beyond-icon"><i class="fas fa-robot" aria-hidden="true"></i></span><h4>Evolution Group</h4><p class="project-role">Senior Full Stack Engineer · 2026–hoje</p><p>Sistemas de negócio com IA para empresas clientes, da descoberta ao acompanhamento. Pipelines de dados, relatórios e automações em Python e SQL, CI/CD e monitoramento em produção.</p></div>
+                        <div class="beyond-card reveal rv-u reveal-d2" id="apple"><span class="beyond-icon"><i class="fab fa-apple" aria-hidden="true"></i></span><h4>Apple Developer Academy</h4><p class="project-role">Desenvolvedora iOS · 2016–2017</p><p>Apps e jogos para iOS, watchOS, Apple TV e realidade aumentada, seguindo as diretrizes de interface da Apple.</p></div>
                     </div>
                 </div>
             </div>
