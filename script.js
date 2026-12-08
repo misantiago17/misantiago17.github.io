@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollState();
     initPlayables();
     initVideoCovers();
+    initLightbox();
     initContactForm();
     document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 });
@@ -511,4 +512,65 @@ function initJourney() {
         entries.forEach(entry => entry.target.classList.toggle('active', entry.isIntersecting));
     }, { rootMargin: '-45% 0px -45% 0px' });
     phases.forEach(p => observer.observe(p));
+}
+
+// Ampliar mídia: clicar numa imagem ou vídeo dos capítulos abre a mídia grande na própria página.
+function initLightbox() {
+    const items = [...document.querySelectorAll('.media')].filter(m => m.querySelector(':scope > img, :scope > video') && !m.matches('[data-youtube]'));
+    if (!items.length) return;
+
+    const box = document.createElement('div');
+    box.className = 'lightbox';
+    box.hidden = true;
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Mídia ampliada');
+    box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Fechar"><i class="fas fa-times" aria-hidden="true"></i></button><figure class="lightbox-figure"><div class="lightbox-stage"></div><figcaption class="lightbox-caption"></figcaption></figure>';
+    document.body.appendChild(box);
+    const stage = box.querySelector('.lightbox-stage');
+    const caption = box.querySelector('.lightbox-caption');
+    const closeBtn = box.querySelector('.lightbox-close');
+    let lastFocus = null;
+
+    // Imagens da Google Play aceitam um tamanho maior trocando o sufixo da URL.
+    const bigger = (src) => src.replace(/=w\d+-h\d+(-rw)?$/, '=w1920');
+
+    const close = () => {
+        box.hidden = true;
+        stage.innerHTML = '';
+        document.body.classList.remove('lightbox-open');
+        lastFocus?.focus();
+    };
+    const open = (media) => {
+        const source = media.querySelector(':scope > img, :scope > video');
+        lastFocus = media;
+        stage.innerHTML = '';
+        let el;
+        if (source.tagName === 'VIDEO') {
+            el = document.createElement('video');
+            el.src = source.currentSrc || source.src;
+            el.poster = source.poster;
+            el.controls = true; el.loop = true; el.muted = true; el.playsInline = true; el.autoplay = true;
+        } else {
+            el = document.createElement('img');
+            el.src = bigger(source.currentSrc || source.src);
+            el.alt = source.alt || '';
+        }
+        stage.appendChild(el);
+        caption.textContent = source.alt || source.getAttribute('aria-label') || '';
+        box.hidden = false;
+        document.body.classList.add('lightbox-open');
+        closeBtn.focus();
+    };
+
+    items.forEach(media => {
+        media.classList.add('zoomable');
+        if (media.tagName !== 'A') { media.tabIndex = 0; media.setAttribute('role', 'button'); }
+        media.setAttribute('aria-label', 'Ampliar: ' + ((media.querySelector('img, video')?.getAttribute('alt') || media.querySelector('video')?.getAttribute('aria-label')) || 'mídia'));
+        media.addEventListener('click', (e) => { e.preventDefault(); open(media); });
+        media.addEventListener('keydown', (e) => { if (media.tagName !== 'A' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(media); } });
+    });
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', (e) => { if (e.target === box) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
 }
