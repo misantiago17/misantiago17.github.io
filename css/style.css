@@ -537,15 +537,12 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 /* Experiência: linha da carreira na vertical, ao lado dos capítulos.
    A fase atual fica em cima e a primeira embaixo. O marcador de cada fase acompanha a rolagem. */
 .career { margin-bottom: clamp(1rem, 3vw, 2rem); }
-.career-legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem 1.4rem; margin-top: -1.5rem; font-size: .8rem; color: var(--texto-claro-suave); }
-.career-legend span { display: inline-flex; align-items: center; gap: .45rem; }
-.stage-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--laranja-vivo); }
-.stage-dot.side { background: transparent; border: 2px solid #5a5a5a; }
+.career-legend { text-align: center; margin-top: -1.5rem; font-size: .85rem; }
 .career-legend a { color: var(--amarelo); font-weight: 600; text-decoration: none; }
 
 .journey { position: relative; }
 .journey::before {
-    content: ""; position: absolute; left: 12px; top: clamp(3rem, 7vw, 5rem); bottom: 0; width: 2px;
+    content: ""; position: absolute; left: 19px; top: clamp(3rem, 7vw, 5rem); bottom: 0; width: 2px;
     background: repeating-linear-gradient(180deg, rgba(245, 203, 64, .45) 0 8px, transparent 8px 16px);
 }
 .phase { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
@@ -554,22 +551,25 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 .phase-mark {
     position: sticky; top: 100px; align-self: start;
     margin-top: clamp(3rem, 7vw, 5rem);
-    display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: .9rem; row-gap: .2rem; align-items: center;
+    display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: .9rem; row-gap: .2rem; align-items: center;
     color: var(--texto-claro); text-decoration: none;
-    opacity: .45; transition: opacity .4s ease;
 }
-.phase-mark .stage-node { grid-row: 1 / span 4; align-self: start; }
-.phase-mark > :not(.stage-node) { grid-column: 2; }
-.phase.active .phase-mark, .phase-mark:hover, .phase-mark:focus-visible { opacity: 1; }
-.phase.active .stage-node { transform: scale(1.15); }
-.stage-node {
-    width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center;
-    background: var(--laranja-vivo); color: #fff; font-size: .75rem;
-    box-shadow: 0 0 0 6px var(--fundo-escuro), 0 0 18px rgba(240, 89, 19, .45);
-    transition: transform .3s ease;
+.phase-mark .stage-logo { grid-row: 1 / span 4; align-self: start; }
+.phase-mark > :not(.stage-logo) { grid-column: 2; opacity: .45; transition: opacity .4s ease; }
+.phase.active .phase-mark > *, .phase-mark:hover > *, .phase-mark:focus-visible > * { opacity: 1; }
+.phase.active .stage-logo { transform: scale(1.1); box-shadow: 0 0 0 6px var(--fundo-escuro), 0 0 20px rgba(240, 89, 19, .5); }
+/* Logo de cada empresa num ladrilho, em cima da linha */
+.stage-logo {
+    width: 40px; height: 40px; border-radius: 10px; overflow: hidden; display: grid; place-items: center;
+    background: #000; border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 0 0 6px var(--fundo-escuro);
+    transition: transform .3s ease, box-shadow .3s ease;
 }
-.phase.side .stage-node { background: var(--fundo-escuro); border: 2px solid #5a5a5a; color: var(--texto-claro-suave); box-shadow: 0 0 0 6px var(--fundo-escuro); }
-.phase.now .stage-node { border-color: var(--amarelo); color: var(--amarelo); box-shadow: 0 0 0 6px var(--fundo-escuro), 0 0 18px rgba(245, 203, 64, .35); }
+.stage-logo img { width: 100%; height: 100%; object-fit: cover; }
+/* Logos de fundo branco: inverte as cores e devolve o tom, então o branco vira preto e a cor da marca fica. */
+.stage-logo.inv img { width: 80%; height: 80%; object-fit: contain; filter: invert(1) hue-rotate(180deg); }
+.stage-logo.crop img { width: 30px; height: 30px; object-fit: cover; object-position: 2% center; }
+.stage-logo img[src$="apple.svg"] { width: 55%; height: 55%; object-fit: contain; }
+.phase.now .stage-logo { box-shadow: 0 0 0 6px var(--fundo-escuro), 0 0 0 8px var(--amarelo); }
 .stage-year { font-family: var(--fonte-pixel); font-size: .6rem; color: var(--amarelo); }
 .phase-mark b { font-size: .9rem; line-height: 1.25; }
 .phase-mark small { font-size: .78rem; line-height: 1.35; color: var(--texto-claro-suave); }
@@ -577,8 +577,9 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 @media (max-width: 900px) {
     .journey::before { top: 2.5rem; }
     .phase { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .phase-mark { position: relative; top: auto; margin-top: 2.5rem; opacity: 1; }
-    .phase > article { margin-left: 40px; padding-top: 1.5rem; }
+    .phase-mark { position: relative; top: auto; margin-top: 2.5rem; }
+    .phase-mark > * { opacity: 1 !important; }
+    .phase > article { margin-left: 54px; padding-top: 1.5rem; }
 }
 
 /* Capítulo curto, sem mídia (Gazeus, Evolution, Apple). */
