@@ -173,6 +173,7 @@ function startVideoCover(cover) {
     const params = new URLSearchParams({
         autoplay: '1', mute: '1', controls: '0', playsinline: '1', rel: '0',
         disablekb: '1', iv_load_policy: '3', enablejsapi: '1', start: from, end: to,
+        cc_load_policy: '0', // não força legendas (a preferência da conta do YouTube ainda pode ligar)
     });
     const frame = document.createElement('iframe');
     frame.src = `https://www.youtube-nocookie.com/embed/${id}?${params}`;
@@ -201,8 +202,13 @@ function startVideoCover(cover) {
             if (!cover.classList.contains('playing')) {
                 cover.classList.add('playing');
                 // Legendas ficam por cima do jogo; desliga as do player (as do próprio vídeo não dá).
-                send('unloadModule', ['captions']);
-                send('unloadModule', ['cc']);
+                // Repete por alguns segundos: com conta do YouTube logada o módulo pode carregar depois.
+                const noCaptions = () => {
+                    send('unloadModule', ['captions']);
+                    send('unloadModule', ['cc']);
+                    send('setOption', ['captions', 'track', {}]);
+                };
+                [0, 1000, 3000, 6000].forEach(ms => setTimeout(noCaptions, ms));
             }
         } else if (state !== undefined && state !== 0) {
             // Anúncio ou carregamento longo: a capa volta a cobrir o player até o trecho tocar de novo.
