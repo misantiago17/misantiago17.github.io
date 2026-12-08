@@ -453,7 +453,6 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 1.5rem; }
     .hex-skill img, .hex-skill i { width: 26px; height: 26px; font-size: 24px; line-height: 26px; }
     .skill-name { font-size: .85rem; }
 }
-.skills-more { margin-top: 2rem; color: var(--texto-suave); font-size: .95rem; text-align: center; }
 
 /* ---------- Projetos ---------- */
 /* Cartão escuro: usado pelos projetos, cards menores e o player de playables */
