@@ -4,11 +4,14 @@
 // Lista de playable ads exibidos no player. Para adicionar um novo,
 // coloque o .html em playables/ e acrescente uma linha aqui.
 const PLAYABLES = [
-    { title: 'AFK Soccer · versão 1', url: 'playables/afksoccer_p_202305_01_auto_applovin-75cdaab8-62ea-4c0f-8f3b-ddb4cd844d10.html' },
-    { title: 'AFK Soccer · versão 2', url: 'playables/afksoccer_p_202305_10_auto_applovin-0bcd3f67-0389-4e56-b5ec-3b98e3e7c4b1.html' },
-    { title: 'Battle Tanks · versão 1', url: 'playables/battletanks_p_202112_03_auto_applovin-564d1749-6ece-4ff4-ad39-c390ba84f89e.html' },
-    { title: 'Battle Tanks · versão 2', url: 'playables/battletanks_p_202206_04_auto_applovin-75a4ec4a-fd70-4e15-b870-eaf16e33b30f.html' },
-    { title: 'Battle Tanks · versão 3', url: 'playables/battletanks_p_202206_09_auto_applovin-8cf38937-bd0e-4542-9907-7e68e13cdcdf.html' },
+    { title: 'Battle Tanks', url: 'playables/battletanks_p_202206_04_auto_applovin-75a4ec4a-fd70-4e15-b870-eaf16e33b30f.html' },
+    { title: 'Tennis Clash', url: 'playables/tennisclash_p_202210_10_auto_applovin-70d9e62a-e75e-485e-bd37-3ad513f92c77.html' },
+    { title: 'Sniper 3D', url: 'playables/sniper3d_p_202302_05_auto_applovin-ece65e49-bac2-4535-92ee-5f9c50a1f0a2.html' },
+    { title: 'Zooba', url: 'playables/zoba_p_202111_04_auto_applovin-c5818bfd-e871-40ac-bb1a-6a2d79ae6375.html' },
+    { title: 'Gilded Gardens', url: 'playables/gildedgardens_p_202301_20_auto_applovin-fbe6c57e-4fbc-4fe3-abbc-78f906597436.html' },
+    { title: 'Color by Number', url: 'playables/colorbynumber_p_202305_05_auto_applovin-5b890b4d-fc95-4e42-aa22-e8b061573e07.html' },
+    { title: 'AFK Soccer', url: 'playables/afksoccer_p_202305_01_auto_applovin-75cdaab8-62ea-4c0f-8f3b-ddb4cd844d10.html' },
+    { title: 'Sky Warriors', url: 'playables/skywarriors_p_202202_03_auto_applovin-f529df1b-55ff-4500-8ee6-226a0bcd506c.html' },
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -104,6 +107,7 @@ function initPlayables() {
         const game = PLAYABLES[current];
         title.textContent = game.title;
         dots.forEach((d, j) => d.setAttribute('aria-pressed', String(j === current)));
+        document.querySelectorAll('[data-play]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.play) === current)));
         loading.hidden = false;
         frame.src = game.url;
     }
@@ -127,6 +131,11 @@ function initPlayables() {
         const screen = player.querySelector('.player-screen');
         if (document.fullscreenElement) document.exitFullscreen();
         else screen.requestFullscreen();
+    });
+
+    // Os cartões em volta do celular também trocam o jogo.
+    document.querySelectorAll('[data-play]').forEach(btn => {
+        btn.addEventListener('click', () => show(Number(btn.dataset.play)));
     });
 
     whenVisible(player, load, () => {
@@ -540,7 +549,7 @@ function initJourney() {
 
 // Ampliar mídia: clicar numa imagem ou vídeo dos capítulos abre a mídia grande na própria página.
 function initLightbox() {
-    const items = [...document.querySelectorAll('.media')].filter(m => m.querySelector(':scope > img, :scope > video') && !m.matches('[data-youtube]'));
+    const items = [...document.querySelectorAll('.media')].filter(m => m.querySelector(':scope > img, :scope > video') && !m.matches('[data-youtube], [data-play]'));
     if (!items.length) return;
 
     const box = document.createElement('div');
