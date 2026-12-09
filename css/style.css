@@ -579,11 +579,18 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 .career-legend a { color: var(--amarelo); font-weight: 600; text-decoration: none; }
 
 .journey { position: relative; }
-.journey::before {
-    content: ""; position: absolute; left: 19px; top: clamp(3rem, 7vw, 5rem); bottom: 0; width: 2px;
+/* A linha vai da primeira fase até a Apple (a última) e para no marcador dela */
+.phase::before, .phase:last-child .phase-mark::before {
+    content: ""; position: absolute; left: 19px; width: 2px; z-index: 0; pointer-events: none;
     background: repeating-linear-gradient(180deg, rgba(245, 203, 64, .45) 0 8px, transparent 8px 16px);
 }
-.phase { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
+.phase::before { top: 0; bottom: 0; }
+.phase:first-child::before { top: clamp(3rem, 7vw, 5rem); }
+.phase:last-child::before { content: none; }
+.phase:last-child { clip-path: inset(0 -100vw 0 -100vw); }
+.phase:last-child .phase-mark::before { left: 19px; bottom: calc(100% - 20px); height: 200vh; }
+.phase-mark .stage-logo { position: relative; z-index: 1; }
+.phase { position: relative; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
 .phase + .phase { border-top: 1px solid rgba(255, 255, 255, .06); }
 .phase > article { border-top: 0; }
 .phase-mark {
@@ -613,7 +620,7 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 .phase-mark small { font-size: .78rem; line-height: 1.35; color: var(--texto-claro-suave); }
 .phase-mark em { font-style: normal; font-family: var(--fonte-pixel); font-size: .5rem; color: var(--amarelo); }
 @media (max-width: 900px) {
-    .journey::before { top: 2.5rem; }
+    .phase:first-child::before { top: 2.5rem; }
     .phase { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .phase-mark { position: relative; top: auto; margin-top: 2.5rem; }
     .phase-mark > * { opacity: 1 !important; }
@@ -900,10 +907,25 @@ body.lightbox-open { overflow: hidden; }
 .role-steps b { color: var(--amarelo); font-weight: 600; font-size: 1.02rem; }
 .role-steps small { color: var(--laranja); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .role-steps p { margin: 0; color: var(--texto-claro-suave); line-height: 1.6; }
-.feature-extras { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem clamp(1.5rem, 4vw, 3rem); padding-top: 1.6rem; border-top: 1px solid var(--borda-cartao); }
+.feature-extras { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem clamp(1.5rem, 4vw, 3rem); }
 .extra-card { display: grid; grid-template-rows: auto 1fr; gap: 1rem; align-content: start; }
 .extra-card .media { aspect-ratio: 12 / 5; }
 .extra-card > div:last-child { display: grid; gap: .45rem; justify-items: start; }
 .extra-card h4 { margin: 0; color: var(--amarelo); font-size: 1.02rem; font-weight: 600; }
 .extra-card p { margin: 0; color: var(--texto-claro-suave); line-height: 1.6; font-size: .95rem; }
 @media (max-width: 960px) { .feature-extras { grid-template-columns: minmax(0, 1fr); } }
+
+/* Sobre: pontinho verde de "aberta a remoto", como um status online */
+.open-status { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+.open-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px rgba(34, 197, 94, .8); flex: none; }
+.open-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #22c55e; animation: open-pulse 1.8s ease-out infinite; }
+@keyframes open-pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .open-dot::after { animation: none; } }
+
+/* Apple Developer Academy: aparelhos do universo da Apple */
+.device-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.device-grid li { display: grid; justify-items: center; align-content: center; gap: .35rem; aspect-ratio: 16 / 9; border-radius: var(--raio); background: var(--cartao-escuro); border: 1px solid var(--borda-cartao); text-align: center; transition: border-color .3s ease, transform .3s ease; }
+.device-grid li:hover { border-color: var(--borda-cartao-hover); transform: translateY(-3px); }
+.device-grid i { font-size: 2.2rem; color: var(--amarelo); margin-bottom: .2rem; }
+.device-grid b { color: var(--texto-claro); font-size: .95rem; font-weight: 600; }
+.device-grid small { color: var(--texto-claro-suave); font-size: .78rem; }
