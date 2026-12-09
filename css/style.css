@@ -865,10 +865,12 @@ body.lightbox-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .lightbox { animation: none; } }
 
 /* Gazeus: telas de partida em grade 2x3. A imagem da loja é cortada (zoom --s a partir de --x --y) para mostrar só o jogo, sem o texto de propaganda. */
-.gazeus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.gazeus-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+
 .shot-crop { aspect-ratio: 16 / 9; }
 .shot-crop img { object-position: var(--x, 50%) var(--y, 0%); transform: scale(var(--s, 1)); transform-origin: var(--x, 50%) var(--y, 0%); transition: transform .3s ease; }
 .shot-tag { position: absolute; left: .5rem; bottom: .5rem; z-index: 2; padding: .2rem .55rem; border-radius: 999px; background: rgba(10, 8, 6, .8); color: #fff; font-size: .72rem; font-weight: 600; }
 .lightbox-crop { position: relative; overflow: hidden; width: min(92vw, calc(82vh * 16 / 9)); aspect-ratio: 16 / 9; border-radius: var(--raio); box-shadow: 0 25px 60px rgba(0, 0, 0, .5); }
 .lightbox-stage .lightbox-crop img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; border-radius: 0; box-shadow: none; object-position: var(--x, 50%) var(--y, 0%); transform: scale(var(--s, 1)); transform-origin: var(--x, 50%) var(--y, 0%); }
+@media (max-width: 700px) { .gazeus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .gazeus-grid { gap: .5rem; } .shot-tag { font-size: .65rem; } }
