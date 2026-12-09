@@ -6,7 +6,7 @@
 const PLAYABLES = [
     { title: 'Battle Tanks', url: 'playables/battletanks_p_202206_04_auto_applovin-75a4ec4a-fd70-4e15-b870-eaf16e33b30f.html' },
     { title: 'Tennis Clash', url: 'playables/tennisclash_p_202210_10_auto_applovin-70d9e62a-e75e-485e-bd37-3ad513f92c77.html' },
-    { title: 'Sniper 3D', url: 'playables/sniper3d_p_202302_05_auto_applovin-ece65e49-bac2-4535-92ee-5f9c50a1f0a2.html' },
+    { title: 'Sniper 3D', url: 'playables/sniper3d_p_202207_17_auto_applovin-a4a08b7c-4bba-4d53-bd21-ce2e1891e246.html' },
     { title: 'Zooba', url: 'playables/zoba_p_202111_04_auto_applovin-c5818bfd-e871-40ac-bb1a-6a2d79ae6375.html' },
     { title: 'Gilded Gardens', url: 'playables/gildedgardens_p_202301_20_auto_applovin-fbe6c57e-4fbc-4fe3-abbc-78f906597436.html' },
     { title: 'Color by Number', url: 'playables/colorbynumber_p_202305_05_auto_applovin-5b890b4d-fc95-4e42-aa22-e8b061573e07.html' },
