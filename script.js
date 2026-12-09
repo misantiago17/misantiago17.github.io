@@ -601,6 +601,14 @@ function initLightbox() {
             el.src = bigger(source.currentSrc || source.src);
             el.alt = source.alt || '';
         }
+        // Telas cortadas (.shot-crop) abrem com o mesmo corte, maiores.
+        if (media.classList.contains('shot-crop')) {
+            const crop = document.createElement('div');
+            crop.className = 'lightbox-crop';
+            crop.style.cssText = media.style.cssText;
+            crop.appendChild(el);
+            el = crop;
+        }
         stage.appendChild(el);
         caption.textContent = source.alt || source.getAttribute('aria-label') || '';
         box.hidden = false;
