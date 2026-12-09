@@ -915,13 +915,6 @@ body.lightbox-open { overflow: hidden; }
 .extra-card p { margin: 0; color: var(--texto-claro-suave); line-height: 1.6; font-size: .95rem; }
 @media (max-width: 960px) { .feature-extras { grid-template-columns: minmax(0, 1fr); } }
 
-/* Sobre: pontinho verde de "aberta a remoto", como um status online */
-.open-status { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
-.open-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px rgba(34, 197, 94, .8); flex: none; }
-.open-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #22c55e; animation: open-pulse 1.8s ease-out infinite; }
-@keyframes open-pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.8); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .open-dot::after { animation: none; } }
-
 /* Apple Developer Academy: aparelhos do universo da Apple */
 .device-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 .device-grid li { display: grid; justify-items: center; align-content: center; gap: .35rem; aspect-ratio: 16 / 9; border-radius: var(--raio); background: var(--cartao-escuro); border: 1px solid var(--borda-cartao); text-align: center; transition: border-color .3s ease, transform .3s ease; }
