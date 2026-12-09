@@ -863,3 +863,7 @@ a.media:hover { border-color: var(--borda-cartao-hover); }
 body.lightbox-open { overflow: hidden; }
 @keyframes lightbox-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .lightbox { animation: none; } }
+
+/* Gazeus: prints de celular em pé, lado a lado */
+.gazeus-shots .media { aspect-ratio: 400 / 866; }
+#gazeus .chapter-stage { max-width: 520px; justify-self: center; width: 100%; }
