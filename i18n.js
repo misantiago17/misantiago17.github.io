@@ -27,6 +27,7 @@
         "EN avançado": "<b>EN</b> advanced",
         "ES intermediário": "<b>ES</b> intermediate",
         "DE básico": "<b>DE</b> basic",
+        "FR básico": "<b>FR</b> basic",
         "Tecnologias & ferramentas": "Technologies &amp; <span class=\"highlight\">tools</span>",
         "Linguagens": "Languages",
         "Ferramentas": "Tools",
