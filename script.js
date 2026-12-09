@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initPlayables();
     initVideoCovers();
     initLightbox();
+    initShotCarousels();
     initContactForm();
     document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 });
@@ -606,6 +607,9 @@ function initLightbox() {
             const crop = document.createElement('div');
             crop.className = 'lightbox-crop';
             crop.style.cssText = media.style.cssText;
+            const ratio = media.clientWidth / media.clientHeight || 16 / 9;
+            crop.style.aspectRatio = String(ratio);
+            crop.style.width = `min(92vw, calc(82vh * ${ratio}))`;
             crop.appendChild(el);
             el = crop;
         }
@@ -626,4 +630,39 @@ function initLightbox() {
     closeBtn.addEventListener('click', close);
     box.addEventListener('click', (e) => { if (e.target === box) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+}
+
+// Carrossel de telas (Gazeus): troca sozinho a cada 4,5 s quando está na tela; os botões com o nome do jogo trocam na hora.
+// Pausa com o mouse em cima ou foco dentro; sem troca automática para quem prefere menos movimento.
+function initShotCarousels() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-carousel]').forEach(box => {
+        const slides = [...box.querySelectorAll('.shot-slide')];
+        const dots = [...box.querySelectorAll('.shot-dot')];
+        if (slides.length < 2) return;
+        const ms = 4500;
+        box.style.setProperty('--shot-ms', ms + 'ms');
+        let current = 0, timer = null, visible = false, hover = false;
+        const show = (i) => {
+            current = (i + slides.length) % slides.length;
+            slides.forEach((s, n) => { s.classList.toggle('is-on', n === current); s.setAttribute('aria-hidden', String(n !== current)); });
+            dots.forEach((d, n) => {
+                d.classList.toggle('is-on', n === current);
+                d.setAttribute('aria-current', n === current ? 'true' : 'false');
+                if (n === current) { d.style.animation = 'none'; void d.offsetWidth; d.style.animation = ''; }
+            });
+            schedule();
+        };
+        const schedule = () => {
+            clearTimeout(timer);
+            box.classList.toggle('paused', !visible || hover || reduce);
+            if (visible && !hover && !reduce) timer = setTimeout(() => show(current + 1), ms);
+        };
+        dots.forEach((d, n) => d.addEventListener('click', () => show(n)));
+        box.addEventListener('mouseenter', () => { hover = true; schedule(); });
+        box.addEventListener('mouseleave', () => { hover = false; show(current); });
+        box.addEventListener('focusin', () => { hover = true; schedule(); });
+        box.addEventListener('focusout', () => { hover = false; schedule(); });
+        whenVisible(box, () => { visible = true; box.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; }); show(current); }, () => { visible = false; schedule(); });
+    });
 }
