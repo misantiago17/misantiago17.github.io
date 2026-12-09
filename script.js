@@ -562,7 +562,7 @@ function initJourney() {
 
 // Ampliar mídia: clicar numa imagem ou vídeo dos capítulos abre a mídia grande na própria página.
 function initLightbox() {
-    const items = [...document.querySelectorAll('.media')].filter(m => m.querySelector(':scope > img, :scope > video') && !m.matches('[data-youtube], [data-play]'));
+    const items = [...document.querySelectorAll('.media')].filter(m => m.querySelector(':scope > img, :scope > video') && !m.matches('[data-youtube], [data-play], [data-external]'));
     if (!items.length) return;
 
     const box = document.createElement('div');
