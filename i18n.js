@@ -1,5 +1,5 @@
 /* Tradução PT/EN do site. O HTML é escrito em português; este arquivo guarda o inglês.
-   Idioma inicial: escolha salva > idioma do navegador (pt* = português) > inglês. */
+   Idioma inicial: escolha salva > idioma preferido do navegador (pt ou en, o que vier primeiro) > inglês. */
 (function () {
     const EN_TEXT = {
         "Pular para o conteúdo": "Skip to content",
@@ -251,7 +251,12 @@
             if (saved === 'pt' || saved === 'en') return saved;
         } catch (e) { /* sem localStorage */ }
         const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-        return prefs.some((l) => /^pt\b/i.test(l)) ? 'pt' : 'en';
+        // Vale o primeiro idioma da lista da pessoa que o site tem (pt ou en).
+        for (const l of prefs) {
+            if (/^pt\b/i.test(l)) return 'pt';
+            if (/^en\b/i.test(l)) return 'en';
+        }
+        return 'en';
     }
 
     // Texto curto do script.js nos dois idiomas: L('Abrir menu', 'Open menu').
