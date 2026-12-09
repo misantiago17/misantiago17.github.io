@@ -889,3 +889,4 @@ body.lightbox-open { overflow: hidden; }
 
 /* Vídeo com controles e som (o visitante dá o play) */
 .media-player video { object-fit: contain; background: #000; }
+.media-player video::cue { font-size: .95rem; background: rgba(0, 0, 0, .75); }
