@@ -922,3 +922,24 @@ body.lightbox-open { overflow: hidden; }
 .device-grid i { font-size: 2.2rem; color: var(--amarelo); margin-bottom: .2rem; }
 .device-grid b { color: var(--texto-claro); font-size: .95rem; font-weight: 600; }
 .device-grid small { color: var(--texto-claro-suave); font-size: .78rem; }
+
+/* Seletor de idioma PT/EN no topo */
+.nav-brand { margin-right: auto; }
+.lang-switch {
+    display: inline-flex; margin-left: 1.4rem;
+    border: 1.5px solid rgba(0, 0, 0, .14); border-radius: 999px; padding: 2px;
+    background: rgba(255, 255, 255, .6);
+}
+.lang-switch button {
+    font: 600 .75rem/1 var(--fonte); letter-spacing: .04em;
+    color: var(--texto-suave); background: none; border: none;
+    padding: .38rem .6rem; border-radius: 999px; cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+.lang-switch button:hover { color: var(--laranja-vivo); }
+.lang-switch button[aria-pressed="true"] { background: var(--laranja-vivo); color: #fff; }
+.lang-switch button:focus-visible { outline: 2px solid var(--laranja-vivo); outline-offset: 2px; }
+@media (max-width: 860px) {
+    .lang-switch { order: 2; margin-left: 0; margin-right: .4rem; }
+    .nav-toggle { order: 3; }
+}

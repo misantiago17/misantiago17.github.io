@@ -1,6 +1,9 @@
 // Site de Michelle Santiago — comportamento da página.
 // Tudo que é visual fica em css/style.css; aqui só tem interação.
 
+// Textos curtos nos dois idiomas (i18n.js); sem ele, fica em português.
+const L = window.L || ((pt) => pt);
+
 // Lista de playable ads exibidos no player. Para adicionar um novo,
 // coloque o .html em playables/ e acrescente uma linha aqui.
 const PLAYABLES = [
@@ -39,7 +42,7 @@ function initMobileMenu() {
     const setOpen = (open) => {
         links.classList.toggle('open', open);
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+        toggle.setAttribute('aria-label', open ? L('Fechar menu', 'Close menu') : L('Abrir menu', 'Open menu'));
         toggle.querySelector('i').className = open ? 'fas fa-times' : 'fas fa-bars';
     };
 
@@ -164,7 +167,7 @@ function initContactForm() {
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         const { name, email, message } = Object.fromEntries(new FormData(form));
-        const subject = `Contato pelo site: ${name}`;
+        const subject = `${L('Contato pelo site', 'Contact from website')}: ${name}`;
         const body = `${message}\n\n${name} (${email})`;
         window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
@@ -199,7 +202,7 @@ function startVideoCover(cover) {
     });
     const frame = document.createElement('iframe');
     frame.src = `https://www.youtube-nocookie.com/embed/${id}?${params}`;
-    frame.title = 'Trecho de gameplay';
+    frame.title = L('Trecho de gameplay', 'Gameplay clip');
     frame.allow = 'autoplay; encrypted-media';
     frame.tabIndex = -1;
     frame.setAttribute('aria-hidden', 'true');
@@ -570,8 +573,7 @@ function initLightbox() {
     box.hidden = true;
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.setAttribute('aria-label', 'Mídia ampliada');
-    box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Fechar"><i class="fas fa-times" aria-hidden="true"></i></button><figure class="lightbox-figure"><div class="lightbox-stage"></div><figcaption class="lightbox-caption"></figcaption></figure>';
+    box.innerHTML = '<button type="button" class="lightbox-close"><i class="fas fa-times" aria-hidden="true"></i></button><figure class="lightbox-figure"><div class="lightbox-stage"></div><figcaption class="lightbox-caption"></figcaption></figure>';
     document.body.appendChild(box);
     const stage = box.querySelector('.lightbox-stage');
     const caption = box.querySelector('.lightbox-caption');
@@ -620,10 +622,21 @@ function initLightbox() {
         closeBtn.focus();
     };
 
+    // Rótulos no idioma atual (refeitos quando a pessoa troca PT/EN).
+    const label = () => {
+        box.setAttribute('aria-label', L('Mídia ampliada', 'Expanded media'));
+        closeBtn.setAttribute('aria-label', L('Fechar', 'Close'));
+        items.forEach(media => {
+            const name = media.querySelector('img, video')?.getAttribute('alt') || media.querySelector('video')?.getAttribute('aria-label') || L('mídia', 'media');
+            media.setAttribute('aria-label', L('Ampliar: ', 'Expand: ') + name);
+        });
+    };
+    label();
+    document.addEventListener('langchange', label);
+
     items.forEach(media => {
         media.classList.add('zoomable');
         if (media.tagName !== 'A') { media.tabIndex = 0; media.setAttribute('role', 'button'); }
-        media.setAttribute('aria-label', 'Ampliar: ' + ((media.querySelector('img, video')?.getAttribute('alt') || media.querySelector('video')?.getAttribute('aria-label')) || 'mídia'));
         media.addEventListener('click', (e) => { e.preventDefault(); open(media); });
         media.addEventListener('keydown', (e) => { if (media.tagName !== 'A' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(media); } });
     });
