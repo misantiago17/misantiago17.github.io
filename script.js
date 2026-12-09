@@ -10,7 +10,7 @@ const PLAYABLES = [
     { title: 'Zooba Kart', url: 'playables/zoba_p_202307_03_auto_applovin-ba634f6e-dc37-4347-83cd-78c5fdb1d149.html' },
     { title: 'Sky Warriors', url: 'playables/skywarriors_p_202202_03_auto_applovin-f529df1b-55ff-4500-8ee6-226a0bcd506c.html' },
     { title: 'AFK Soccer', url: 'playables/afksoccer_p_202305_01_auto_applovin-75cdaab8-62ea-4c0f-8f3b-ddb4cd844d10.html' },
-    { title: 'Color by Number', url: 'playables/colorbynumber_p_202309_01_auto_applovin-f5d13cee-9b0f-4a60-8444-9bc5eac825ae.html' },
+    { title: 'Color by Number', url: 'playables/colorbynumber_p_202305_08_auto_applovin-1601c6e7-186c-4686-8e40-9431878df279.html' },
     { title: 'Gilded Gardens', url: 'playables/gildedgardens_p_202301_06_auto_applovin-72c43c65-f2f1-48ef-bba0-6d0550fe0132.html' },
     { title: 'Battle Tanks', url: 'playables/battletanks_p_202206_04_auto_applovin-75a4ec4a-fd70-4e15-b870-eaf16e33b30f.html' },
 ];
