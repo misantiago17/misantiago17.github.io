@@ -663,6 +663,6 @@ function initShotCarousels() {
         box.addEventListener('mouseleave', () => { hover = false; show(current); });
         box.addEventListener('focusin', () => { hover = true; schedule(); });
         box.addEventListener('focusout', () => { hover = false; schedule(); });
-        whenVisible(box, () => { visible = true; show(current); }, () => { visible = false; schedule(); });
+        whenVisible(box, () => { visible = true; box.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; }); show(current); }, () => { visible = false; schedule(); });
     });
 }
