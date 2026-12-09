@@ -921,3 +921,11 @@ body.lightbox-open { overflow: hidden; }
 .open-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #22c55e; animation: open-pulse 1.8s ease-out infinite; }
 @keyframes open-pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.8); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .open-dot::after { animation: none; } }
+
+/* Apple Developer Academy: aparelhos do universo da Apple */
+.device-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.device-grid li { display: grid; justify-items: center; align-content: center; gap: .35rem; aspect-ratio: 16 / 9; border-radius: var(--raio); background: var(--cartao-escuro); border: 1px solid var(--borda-cartao); text-align: center; transition: border-color .3s ease, transform .3s ease; }
+.device-grid li:hover { border-color: var(--borda-cartao-hover); transform: translateY(-3px); }
+.device-grid i { font-size: 2.2rem; color: var(--amarelo); margin-bottom: .2rem; }
+.device-grid b { color: var(--texto-claro); font-size: .95rem; font-weight: 600; }
+.device-grid small { color: var(--texto-claro-suave); font-size: .78rem; }
