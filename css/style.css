@@ -900,7 +900,7 @@ body.lightbox-open { overflow: hidden; }
 .role-steps b { color: var(--amarelo); font-weight: 600; font-size: 1.02rem; }
 .role-steps small { color: var(--laranja); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .role-steps p { margin: 0; color: var(--texto-claro-suave); line-height: 1.6; }
-.feature-extras { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem clamp(1.5rem, 4vw, 3rem); padding-top: 1.6rem; border-top: 1px solid var(--borda-cartao); }
+.feature-extras { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem clamp(1.5rem, 4vw, 3rem); }
 .extra-card { display: grid; grid-template-rows: auto 1fr; gap: 1rem; align-content: start; }
 .extra-card .media { aspect-ratio: 12 / 5; }
 .extra-card > div:last-child { display: grid; gap: .45rem; justify-items: start; }
