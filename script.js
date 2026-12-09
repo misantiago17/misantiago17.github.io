@@ -4,14 +4,15 @@
 // Lista de playable ads exibidos no player. Para adicionar um novo,
 // coloque o .html em playables/ e acrescente uma linha aqui.
 const PLAYABLES = [
-    { title: 'Battle Tanks', url: 'playables/battletanks_p_202206_04_auto_applovin-75a4ec4a-fd70-4e15-b870-eaf16e33b30f.html' },
-    { title: 'Tennis Clash', url: 'playables/tennisclash_p_202210_10_auto_applovin-70d9e62a-e75e-485e-bd37-3ad513f92c77.html' },
+    { title: 'Zooba', url: 'playables/zoba_p_202202_03_auto_applovin-7b297096-0bd4-4b6d-9cec-09d5b01d69ce.html' },
     { title: 'Sniper 3D', url: 'playables/sniper3d_p_202207_17_auto_applovin-a4a08b7c-4bba-4d53-bd21-ce2e1891e246.html' },
-    { title: 'Zooba', url: 'playables/zoba_p_202111_04_auto_applovin-c5818bfd-e871-40ac-bb1a-6a2d79ae6375.html' },
-    { title: 'Gilded Gardens', url: 'playables/gildedgardens_p_202301_20_auto_applovin-fbe6c57e-4fbc-4fe3-abbc-78f906597436.html' },
-    { title: 'Color by Number', url: 'playables/colorbynumber_p_202305_05_auto_applovin-5b890b4d-fc95-4e42-aa22-e8b061573e07.html' },
-    { title: 'AFK Soccer', url: 'playables/afksoccer_p_202305_01_auto_applovin-75cdaab8-62ea-4c0f-8f3b-ddb4cd844d10.html' },
+    { title: 'Tennis Clash', url: 'playables/tennisclash_p_202210_10_auto_applovin-70d9e62a-e75e-485e-bd37-3ad513f92c77.html' },
+    { title: 'Zooba Kart', url: 'playables/zoba_p_202307_03_auto_applovin-ba634f6e-dc37-4347-83cd-78c5fdb1d149.html' },
     { title: 'Sky Warriors', url: 'playables/skywarriors_p_202202_03_auto_applovin-f529df1b-55ff-4500-8ee6-226a0bcd506c.html' },
+    { title: 'AFK Soccer', url: 'playables/afksoccer_p_202305_01_auto_applovin-75cdaab8-62ea-4c0f-8f3b-ddb4cd844d10.html' },
+    { title: 'Color by Number', url: 'playables/colorbynumber_p_202309_01_auto_applovin-f5d13cee-9b0f-4a60-8444-9bc5eac825ae.html' },
+    { title: 'Gilded Gardens', url: 'playables/gildedgardens_p_202301_06_auto_applovin-72c43c65-f2f1-48ef-bba0-6d0550fe0132.html' },
+    { title: 'Battle Tanks', url: 'playables/battletanks_p_202206_04_auto_applovin-75a4ec4a-fd70-4e15-b870-eaf16e33b30f.html' },
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
