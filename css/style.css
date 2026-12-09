@@ -864,12 +864,22 @@ body.lightbox-open { overflow: hidden; }
 @keyframes lightbox-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .lightbox { animation: none; } }
 
-/* Gazeus: telas de partida em grade 2x3. A imagem da loja é cortada (zoom --s a partir de --x --y) para mostrar só o jogo, sem o texto de propaganda. */
-.gazeus-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
-
-.shot-crop { aspect-ratio: 16 / 9; }
-.shot-crop img { object-position: var(--x, 50%) var(--y, 0%); transform: scale(var(--s, 1)); transform-origin: var(--x, 50%) var(--y, 0%); transition: transform .3s ease; }
-.shot-tag { position: absolute; left: .5rem; bottom: .5rem; z-index: 2; padding: .2rem .55rem; border-radius: 999px; background: rgba(10, 8, 6, .8); color: #fff; font-size: .72rem; font-weight: 600; }
+/* Gazeus: carrossel de telas em pé (passa sozinho; botões com o nome do jogo). A imagem da loja é cortada (zoom --s a partir de --x --y) para esconder o texto de propaganda. */
+#gazeus .chapter-text { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+#gazeus .feature-body { align-self: center; }
+.shot-carousel { display: grid; gap: .7rem; width: 100%; max-width: 320px; }
+.shot-stage { position: relative; aspect-ratio: 9 / 13; }
+.shot-slide { position: absolute; inset: 0; aspect-ratio: auto; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility .6s; }
+.shot-slide.is-on { opacity: 1; visibility: visible; }
+.shot-crop img { object-position: var(--x, 50%) var(--y, 0%); transform: scale(var(--s, 1)); transform-origin: var(--x, 50%) var(--y, 0%); }
+.shot-nav { display: flex; justify-content: center; gap: .5rem; }
+.shot-dot { position: relative; overflow: hidden; padding: .35rem .8rem; border-radius: 999px; border: 1px solid var(--borda-cartao); background: var(--cartao-escuro); color: var(--texto-claro-suave); font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; }
+.shot-dot.is-on { color: #fff; border-color: var(--laranja-vivo); }
+.shot-dot.is-on::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--laranja-vivo); transform-origin: left; animation: shot-timer var(--shot-ms, 4500ms) linear; }
+.shot-carousel.paused .shot-dot.is-on::after { animation-play-state: paused; }
+@keyframes shot-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 860px) { #gazeus .chapter-text { grid-template-columns: minmax(0, 1fr); } #gazeus .feature-media { justify-items: center; } }
+@media (prefers-reduced-motion: reduce) { .shot-slide { transition: none; } .shot-dot.is-on::after { animation: none; } }
 .lightbox-crop { position: relative; overflow: hidden; width: min(92vw, calc(82vh * 16 / 9)); aspect-ratio: 16 / 9; border-radius: var(--raio); box-shadow: 0 25px 60px rgba(0, 0, 0, .5); }
 .lightbox-stage .lightbox-crop img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; border-radius: 0; box-shadow: none; object-position: var(--x, 50%) var(--y, 0%); transform: scale(var(--s, 1)); transform-origin: var(--x, 50%) var(--y, 0%); }
 @media (max-width: 700px) { .gazeus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
